@@ -1399,6 +1399,7 @@ footer{
         <a href="#craft" data-i18n="nav.craft">方向</a>
         <a href="#heatmap" data-i18n="nav.heatmap">热力图</a>
         <a href="#archive" data-i18n="nav.archive">仓库</a>
+        <a href="/mutark/docs/" data-i18n="nav.mutarkDocs">Mutark 文档 ↗</a>
       </nav>
       <div class="nav-controls">
         <button class="pill-ctrl" id="themeBtn" type="button" aria-label="Switch appearance">
@@ -1427,6 +1428,10 @@ footer{
           <a class="social-pill" href="https://github.com/MikhailTail" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.35.77 1.05.77 2.12v3.14c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
             <span>GitHub</span>
+          </a>
+          <a class="social-pill" href="/mutark/docs/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span data-i18n="hero.btnMutarkDocs">Mutark 技术文档</span>
           </a>
           <a class="social-pill" href="https://mikhailtail.github.io/don-t-starve-wiki/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -1727,6 +1732,7 @@ footer{
   <div class="wrap foot-inner">
     <div>GitHub / MikhailTail · <span id="footRepos">8</span> <span data-i18n="foot.repos">个仓库</span> · © <span id="year"></span> MikhailTail</div>
     <div class="foot-links">
+      <a href="/mutark/docs/" data-i18n="foot.mutarkDocs">Mutark 文档</a>
       <a href="https://github.com/MikhailTail" target="_blank" rel="noopener">GitHub</a>
       <a href="https://mikhailtail.github.io/don-t-starve-wiki/" target="_blank" rel="noopener" data-i18n="foot.wiki">饥荒图鉴</a>
       <a href="#top" data-i18n="foot.top">回到顶部 ↑</a>
@@ -1759,7 +1765,9 @@ const SPOTLIGHT_PROJECTS = [
     title: { zh: 'Mutark · 桌面 AI Agent 工作台', en: 'Mutark · Desktop AI Agent Workbench' },
     category: { zh: '桌面工作台 · 多智能体', en: 'Desktop Workbench · Multi-Agent' },
     language: 'TypeScript',
-    updated_at: '2026-12-21T13:31:02Z',
+    updated_at: '2026-12-30T05:37:00Z',
+    liveUrl: '/mutark/docs/',
+    liveLabel: { zh: '阅读技术文档 ↗', en: 'Technical Docs ↗' },
     repoUrl: 'https://github.com/MikhailTail/Mutark',
     desc: {
       zh: '面向软件工程与自动化流程的自研桌面端 AI Agent 工作台，打通桌面端、CLI、移动端远程巡检与 IM 渠道，让多 Agent 协作在本地可控落地。',
@@ -2119,6 +2127,9 @@ const I18N = {
     'hero.p1': '独立开发者与工程实验者。偏爱本地优先、结构清晰且打开即用的软件——近期主要在打磨桌面端 AI Agent 工作台与多智能体 Swarm 协作工具。',
     'hero.p2': '除了 AI 工程，也会写零依赖浏览器象棋引擎、离线游戏图鉴、企业 RAG 答题小程序，以及记录菜谱与探店的美食博客。',
     'hero.btnWiki': '饥荒在线图鉴',
+    'hero.btnMutarkDocs': 'Mutark 技术文档',
+    'nav.mutarkDocs': 'Mutark 文档 ↗',
+    'foot.mutarkDocs': 'Mutark 文档',
     'stat.primary': '近一年 GitHub 提交',
     'stat.repos': '公开仓库',
     'stat.days': '活跃天数',
@@ -2184,6 +2195,9 @@ const I18N = {
     'hero.p1': 'Independent builder & software experimenter. I favor local-first, uncluttered tools — currently focused on desktop AI Agent workbenches and multi-agent Swarm collaboration.',
     'hero.p2': 'Beyond AI engineering, I build zero-dependency browser chess engines, offline game survival wikis, private RAG quiz apps, and a food blog for home cooking and local noodle shops.',
     'hero.btnWiki': "Don't Starve Wiki",
+    'hero.btnMutarkDocs': 'Mutark Docs',
+    'nav.mutarkDocs': 'Mutark Docs ↗',
+    'foot.mutarkDocs': 'Mutark Docs',
     'stat.primary': 'Past-year GitHub commits',
     'stat.repos': 'Public repos',
     'stat.days': 'Active days',
@@ -2356,7 +2370,7 @@ function renderSpotlight(){
     <div class="info-features">${featHtml}</div>
     <div class="info-tags">${proj.tags.map(t => `<span class="outline-tag">${escapeHtml(t)}</span>`).join('')}</div>
     <div class="info-actions">
-      ${proj.liveUrl ? `<a class="cta-pill primary" href="${escapeHtml(proj.liveUrl)}" target="_blank" rel="noopener">${I18N[lang]['p.liveBtn']}</a>` : ''}
+      ${proj.liveUrl ? `<a class="cta-pill primary" href="${escapeHtml(proj.liveUrl)}"${proj.liveUrl.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${escapeHtml((proj.liveLabel && proj.liveLabel[lang]) || I18N[lang]['p.liveBtn'])}</a>` : ''}
       <a class="cta-pill ${proj.liveUrl ? 'secondary' : 'primary'}" href="${escapeHtml(proj.repoUrl)}" target="_blank" rel="noopener">${I18N[lang]['p.repoBtn']}</a>
     </div>
   `;

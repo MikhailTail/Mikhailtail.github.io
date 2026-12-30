@@ -3,740 +3,2603 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Mikhailtail · Portfolio</title>
-<meta name="description" content="Mikhailtail 的个人主页 · Developer Portfolio" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230071e3'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='-apple-system,sans-serif' font-weight='700'%3EM%3C/text%3E%3C/svg%3E" />
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;800&display=swap" />
+<title>MikhailTail · Independent Builder</title>
+<meta name="description" content="MikhailTail 的个人主页 — AI Agent 工作台、多智能体协作、浏览器棋类引擎、离线游戏图鉴与独立作品集。" />
+<meta name="color-scheme" content="light dark" />
+<script>
+(function(){
+  try{
+    var mode = localStorage.getItem('themeMode') || 'auto';
+    var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme-mode', mode);
+  }catch(e){}
+})();
+</script>
 <style>
-/* ============ Design tokens ============ */
+/* =========================================================
+ *  Design System — Mineral Paper Editorial & Prussian Cobalt
+ * ========================================================= */
 :root{
-  --bg:#f5f5f7;
-  --bg-elevated:rgba(255,255,255,0.72);
-  --bg-card:rgba(255,255,255,0.6);
-  --bg-card-hover:rgba(255,255,255,0.85);
-  --text:#1d1d1f;
-  --text-secondary:#515154;
-  --text-tertiary:#86868b;
-  --border:rgba(0,0,0,0.08);
-  --accent:#0071e3;
-  --accent-hover:#0077ed;
-  --accent-soft:rgba(0,113,227,0.10);
-  --shadow:0 8px 30px rgba(0,0,0,0.06);
-  --shadow-lg:0 20px 60px rgba(0,0,0,0.10);
-  --radius:20px;
-  --radius-sm:12px;
-  --max-w:1080px;
-  --blur:saturate(180%) blur(20px);
+  --bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --surface-soft: #EEF1F6;
+  --surface-muted: #E6EBF3;
+  --ink: #0F172A;
+  --ink-secondary: #475569;
+  --ink-tertiary: #64748B;
+  --line: rgba(15, 23, 42, 0.10);
+  --line-strong: rgba(15, 23, 42, 0.18);
+  --accent: #1D4ED8;
+  --accent-hover: #1E40AF;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+  --signal: #0D9488;
+  --signal-soft: rgba(13, 148, 136, 0.10);
+  --nav-bg: rgba(247, 248, 250, 0.86);
+  --hm-0: #E7ECF3;
+  --hm-1: #C3D6FA;
+  --hm-2: #7EA5F4;
+  --hm-3: #366AE2;
+  --hm-4: #1B42A8;
+  --font-display: 'SF Pro Display', 'Segoe UI Variable Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', system-ui, sans-serif;
+  --font-body: 'SF Pro Text', 'Segoe UI Variable Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'SF Mono', 'Consolas', monospace;
+  --max-w: 1180px;
 }
+
 html[data-theme="dark"]{
-  --bg:#000000;
-  --bg-elevated:rgba(28,28,30,0.72);
-  --bg-card:rgba(28,28,30,0.55);
-  --bg-card-hover:rgba(44,44,46,0.85);
-  --text:#f5f5f7;
-  --text-secondary:#a1a1a6;
-  --text-tertiary:#6e6e73;
-  --border:rgba(255,255,255,0.10);
-  --accent:#0a84ff;
-  --accent-hover:#409cff;
-  --accent-soft:rgba(10,132,255,0.16);
-  --shadow:0 8px 30px rgba(0,0,0,0.4);
-  --shadow-lg:0 20px 60px rgba(0,0,0,0.55);
+  --bg: #0B0F17;
+  --surface: #121826;
+  --surface-soft: #172033;
+  --surface-muted: #1E2940;
+  --ink: #EEF2F8;
+  --ink-secondary: #9CA9C1;
+  --ink-tertiary: #6E7E9B;
+  --line: rgba(226, 234, 250, 0.10);
+  --line-strong: rgba(226, 234, 250, 0.20);
+  --accent: #60A5FA;
+  --accent-hover: #93C5FD;
+  --accent-soft: rgba(96, 165, 250, 0.14);
+  --signal: #2DD4BF;
+  --signal-soft: rgba(45, 212, 191, 0.14);
+  --nav-bg: rgba(11, 15, 23, 0.86);
+  --hm-0: #161F30;
+  --hm-1: #1E355E;
+  --hm-2: #2A5298;
+  --hm-3: #457CE0;
+  --hm-4: #7DB0FA;
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+*, *::before, *::after{ box-sizing: border-box; margin: 0; padding: 0; }
+html{ scroll-behavior: smooth; }
 body{
-  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Noto Sans SC','PingFang SC','Helvetica Neue',sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  transition:background .4s ease,color .4s ease;
-  overflow-x:hidden;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: hidden;
 }
-a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{ color: inherit; text-decoration: none; }
+button{ font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+img{ display: block; max-width: 100%; }
 
-/* ambient background glow */
-body::before{
-  content:'';position:fixed;inset:0;z-index:-2;
-  background:
-    radial-gradient(1000px 600px at 80% -10%, var(--accent-soft), transparent 60%),
-    radial-gradient(800px 500px at 0% 20%, rgba(120,119,198,0.10), transparent 60%);
-  pointer-events:none;
+:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
-/* particle network canvas */
-#bgCanvas{
-  position:fixed;inset:0;z-index:-1;pointer-events:none;
-  width:100%;height:100%;
-}
-@media (prefers-reduced-motion:reduce){#bgCanvas{display:none}}
-
-/* custom cursor */
-@media(hover:hover) and (pointer:fine){
-  *{cursor:none !important}
-  .cursor-dot,.cursor-ring{
-    position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
-    border-radius:50%;transform:translate(-50%,-50%);
-  }
-  .cursor-dot{
-    width:8px;height:8px;background:var(--accent);
-  }
-  .cursor-ring{
-    width:36px;height:36px;border:1.5px solid var(--accent);
-    transition:width .25s,height .25s,border-color .25s,background .25s;
-  }
-  .cursor-ring.hover{
-    width:56px;height:56px;background:var(--accent-soft);
-  }
+.wrap{
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 36px;
 }
 
-/* ============ Nav ============ */
-.nav{
-  position:fixed;top:14px;left:50%;transform:translateX(-50%);
-  width:min(var(--max-w),calc(100% - 32px));
-  display:flex;align-items:center;justify-content:space-between;
-  padding:10px 18px;
-  background:var(--bg-elevated);
-  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-  border:1px solid var(--border);
-  border-radius:999px;
-  z-index:100;
-  box-shadow:var(--shadow);
+/* =========================================================
+ *  00 · Minimal Flat Header
+ * ========================================================= */
+.topbar{
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--nav-bg);
+  backdrop-filter: saturate(150%) blur(14px);
+  -webkit-backdrop-filter: saturate(150%) blur(14px);
+  border-bottom: 1px solid var(--line);
 }
-.nav-brand{font-weight:700;font-size:15px;letter-spacing:-0.01em;display:flex;align-items:center;gap:8px}
-.nav-brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.nav-links{display:flex;gap:4px;align-items:center}
+.topbar-inner{
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand{
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16.5px;
+  letter-spacing: -0.025em;
+}
+.nav-right{
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.nav-links{
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
 .nav-links a{
-  font-size:13.5px;color:var(--text-secondary);padding:6px 12px;border-radius:999px;
-  transition:all .2s;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: color 0.16s ease;
 }
-.nav-links a:hover{color:var(--text);background:rgba(127,127,140,0.12)}
-.nav-actions{display:flex;align-items:center;gap:6px}
-.icon-btn{
-  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-  color:var(--text-secondary);transition:all .2s;border:1px solid transparent;
-}
-.icon-btn:hover{background:rgba(127,127,140,0.12);color:var(--text)}
-.icon-btn svg{width:17px;height:17px}
-.lang-btn{
-  font-size:12px;font-weight:600;color:var(--text-secondary);
-  padding:6px 12px;border-radius:999px;letter-spacing:0.02em;
-}
-.lang-btn:hover{color:var(--text);background:rgba(127,127,140,0.12)}
+.nav-links a:hover{ color: var(--ink); }
 
-/* ============ Layout ============ */
-.wrap{max-width:var(--max-w);margin:0 auto;padding:0 24px}
-section{padding:80px 0}
+.nav-controls{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pill-ctrl{
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+.pill-ctrl:hover{
+  color: var(--ink);
+  border-color: var(--ink-tertiary);
+  background: var(--surface-soft);
+}
+.pill-ctrl svg{ width: 13.5px; height: 13.5px; }
+.pill-ctrl.mono{ font-family: var(--font-mono); font-weight: 600; }
 
-/* ============ Hero ============ */
+/* =========================================================
+ *  Hero · Open Asymmetric Editorial Monograph Split
+ * ========================================================= */
 .hero{
-  min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
-  text-align:center;padding-top:80px;
+  padding: 56px 0 64px;
 }
-.hero-avatar{
-  width:120px;height:120px;border-radius:50%;
-  border:1px solid var(--border);
-  box-shadow:var(--shadow-lg);
-  margin-bottom:24px;
-  background:var(--bg-card);
+.hero-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 56px;
+  align-items: start;
 }
-.hero-greeting{font-size:14px;color:var(--accent);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px}
-.hero h1{
-  font-size:clamp(40px,7vw,76px);
-  font-weight:800;letter-spacing:-0.03em;line-height:1.05;
-  background:linear-gradient(180deg,var(--text) 60%,var(--text-tertiary));
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+.hero-left{
+  display: flex;
+  flex-direction: column;
 }
-.hero-tag{
-  margin-top:18px;font-size:clamp(16px,2vw,20px);color:var(--text-secondary);
-  max-width:560px;
+.hero-eyebrow{
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-tertiary);
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
 }
-.hero-tag .typed{color:var(--accent);font-weight:600}
-.hero-cta{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.btn{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:12px 24px;border-radius:999px;font-size:14.5px;font-weight:500;
-  transition:all .25s;
+.hero-h1{
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.2vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+  color: var(--ink);
+  margin-bottom: 20px;
 }
-.btn-primary{background:var(--accent);color:#fff}
-.btn-primary:hover{background:var(--accent-hover);transform:translateY(-1px)}
-.btn-ghost{background:var(--bg-card);border:1px solid var(--border);color:var(--text)}
-.btn-ghost:hover{background:var(--bg-card-hover)}
-.btn svg{width:15px;height:15px}
+.hero-bio{
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+.hero-links{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.social-pill{
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+.social-pill:hover{
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.social-pill svg{ width: 15px; height: 15px; flex-shrink: 0; }
 
+/* Hairline KPI block (editorial, unboxed) */
 .hero-stats{
-  margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
-  width:100%;max-width:680px;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
-.hstat{
-  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);
-  padding:16px;backdrop-filter:var(--blur);
+.stat-primary-label{
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--ink-tertiary);
+  margin-bottom: 4px;
 }
-.hstat .num{font-size:24px;font-weight:700;letter-spacing:-0.02em}
-.hstat .lbl{font-size:12px;color:var(--text-tertiary);margin-top:2px}
+.stat-primary-label svg{ width: 14px; height: 14px; }
+.stat-primary-num{
+  font-family: var(--font-mono);
+  font-size: clamp(36px, 4vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.stat-secondary-row{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.stat-sub-lbl{
+  font-size: 12px;
+  color: var(--ink-tertiary);
+  margin-bottom: 2px;
+}
+.stat-sub-val{
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.hero-jump-row{
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  font-size: 13px;
+}
+.hero-jump{
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 2px;
+  transition: color 0.16s, border-color 0.16s;
+}
+.hero-jump:hover{ color: var(--accent); border-color: var(--accent); }
+.hero-jump-hint{
+  color: var(--ink-tertiary);
+  font-size: 12.5px;
+}
 
-.scroll-hint{
-  margin-top:60px;color:var(--text-tertiary);animation:bob 2.2s ease-in-out infinite;
+/* =========================================================
+ *  Hero Right · Editorial Specimen Board (Original, Static, Visual)
+ * ========================================================= */
+.specimen-board{
+  border-left: 1px solid var(--line);
+  padding-left: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-
-/* ============ Section head ============ */
-.sec-head{margin-bottom:36px}
-.sec-eyebrow{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px}
-.sec-title{font-size:clamp(26px,4vw,38px);font-weight:700;letter-spacing:-0.02em}
-.sec-sub{color:var(--text-secondary);margin-top:8px;max-width:600px;font-size:15px}
-
-/* ============ Heatmap ============ */
-.glass{
-  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
-  padding:28px;backdrop-filter:var(--blur);
-  box-shadow:var(--shadow);
+.specimen-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
 }
-.heatmap-img{width:100%;height:auto;border-radius:8px;margin-top:8px}
-
-/* ============ Project grid ============ */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.hero-stats{grid-template-columns:repeat(2,1fr)}}
-.card{
-  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
-  padding:24px;display:flex;flex-direction:column;gap:12px;
-  transition:all .3s ease;position:relative;overflow:hidden;
+.specimen-kicker{
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-tertiary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
-.card::before{
-  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),var(--accent-soft),transparent 60%);
-  opacity:0;transition:opacity .3s;
-}
-.card:hover::before{opacity:1}
-.card:hover{background:var(--bg-card-hover);transform:translateY(-3px);box-shadow:var(--shadow-lg)}
-.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.card-name{font-size:18px;font-weight:600;letter-spacing:-0.01em;display:flex;align-items:center;gap:8px}
-.card-name svg{width:18px;height:18px;color:var(--text-tertiary)}
-.card-desc{font-size:14px;color:var(--text-secondary);flex:1;min-height:42px}
-.card-meta{display:flex;align-items:center;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--text-tertiary)}
-.lang-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
-.badge{
-  display:inline-flex;align-items:center;gap:4px;
-  font-size:11px;padding:3px 9px;border-radius:999px;
-  background:var(--accent-soft);color:var(--accent);font-weight:500;
+.specimen-note{
+  font-size: 12px;
+  color: var(--ink-tertiary);
 }
 
-/* filter bar */
-.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.chip{
-  padding:7px 14px;border-radius:999px;font-size:13px;
-  background:var(--bg-card);border:1px solid var(--border);color:var(--text-secondary);
-  transition:all .2s;
+.specimen-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
-.chip:hover{color:var(--text)}
-.chip.active{background:var(--text);color:var(--bg);border-color:var(--text)}
-
-/* ============ Tech stack ============ */
-.tech-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px}
-.tech{
-  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);
-  padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;
-  transition:all .25s;
+.specimen-plate{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-align: left;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
-.tech:hover{transform:translateY(-2px);background:var(--bg-card-hover)}
-.tech img{width:34px;height:34px}
-.tech span{font-size:12.5px;color:var(--text-secondary);font-weight:500}
+.specimen-plate:hover{
+  border-color: var(--accent);
+}
+.specimen-plate.is-lead{
+  grid-column: span 2;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 22px;
+}
+.plate-art{
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  flex-shrink: 0;
+}
+.specimen-plate.is-lead .plate-art{
+  width: 82px;
+  height: 82px;
+  border-radius: 16px;
+}
+.plate-art-chess{
+  width: 100%;
+  height: 118px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #241E32 0%, #342B48 100%);
+  border: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px 14px;
+  color: #F4F1FA;
+}
+.plate-art-chess img{
+  width: 82px;
+  height: 82px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,0.14);
+  flex-shrink: 0;
+}
+.plate-art-chess-text{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.plate-art-chess-k{
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #F3B37A;
+  letter-spacing: 0.05em;
+}
+.plate-art-chess-t{
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.plate-art-wiki{
+  width: 100%;
+  height: 118px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.plate-wiki-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.plate-wiki-imgs{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.plate-wiki-imgs img{
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  padding: 2px;
+}
+.plate-wiki-chip{
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--signal);
+  background: var(--signal-soft);
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.plate-body{
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+.plate-top{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.plate-num{
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-tertiary);
+}
+.plate-arrow{
+  font-size: 13px;
+  color: var(--ink-tertiary);
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+.specimen-plate:hover .plate-arrow{
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+.plate-title{
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.plate-desc{
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+.plate-tags{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+.mini-tag{
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-tertiary);
+  border: 1px solid var(--line);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
 
-/* ============ Footer ============ */
+.specimen-foot{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-tertiary);
+}
+.specimen-quick-links{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.quick-chip{
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  transition: border-color 0.16s, color 0.16s;
+}
+.quick-chip:hover{
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* =========================================================
+ *  Section Band Common (Full-bleed 1px Hairline Dividers)
+ * ========================================================= */
+.band{
+  border-top: 1px solid var(--line);
+  padding: 72px 0;
+}
+.band-kicker{
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+.band-h2{
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  color: var(--ink);
+}
+.band-sub{
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+  margin-top: 10px;
+  max-width: 54ch;
+  line-height: 1.7;
+}
+
+/* =========================================================
+ *  01 · Tabbed Project Spotlight (55% Visual / 45% Editorial)
+ * ========================================================= */
+.spotlight-head{
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.spotlight-pager{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pager-counter{
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-tertiary);
+  font-variant-numeric: tabular-nums;
+  margin-right: 4px;
+}
+.pager-btn{
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  color: var(--ink-secondary);
+  transition: border-color 0.16s, color 0.16s, background-color 0.16s;
+}
+.pager-btn:hover{
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+.pager-btn svg{ width: 15px; height: 15px; }
+
+/* Hairline-underlined index tab strip */
+.project-tabs{
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 36px;
+  scrollbar-width: none;
+}
+.project-tabs::-webkit-scrollbar{ display: none; }
+.proj-tab{
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 12px 14px;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-tertiary);
+  transition: color 0.16s ease;
+}
+.proj-tab .t-num{
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.7;
+}
+.proj-tab:hover{ color: var(--ink); }
+.proj-tab.active{
+  color: var(--ink);
+  font-weight: 600;
+}
+.proj-tab.active::after{
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.spotlight-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 44px;
+  align-items: start;
+}
+
+/* Bespoke visual stage per project */
+.visual-stage{
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+}
+.stage-inner{
+  padding: 26px;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+.stage-caption{
+  padding: 11px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-tertiary);
+}
+.stage-caption span:last-child{
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Project visual variations */
+.v-hero-row{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.v-icon-lg{
+  width: 64px;
+  height: 64px;
+  border-radius: 15px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  flex-shrink: 0;
+}
+.v-banner-dark{
+  padding: 22px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #211C30 0%, #322A45 100%);
+  color: #F4F1FA;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.v-banner-dark img{
+  width: 124px;
+  height: 124px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,0.16);
+  flex-shrink: 0;
+}
+.v-dark-kicker{
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #F3B37A;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+.v-dark-title{
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+}
+.v-dark-sub{
+  font-size: 13px;
+  color: #CEC6E2;
+  line-height: 1.6;
+}
+.v-mini-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.v-mini-cell{
+  padding: 13px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.v-mini-k{
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-tertiary);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.v-mini-v{
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.v-mini-s{
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+
+/* Don't Starve Wiki Original Art Showcase */
+.v-wiki-cast{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.v-wiki-portraits{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.v-wiki-portraits img{
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  padding: 3px;
+}
+.v-wiki-list{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.v-wiki-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.v-wiki-row-l{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.v-wiki-row img{
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  object-fit: contain;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+/* Code / architecture preview block for swarm / mini-program / blog */
+.v-spec-tree{
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  overflow-x: auto;
+  white-space: pre;
+}
+.v-spec-tree strong{ color: var(--ink); font-weight: 600; }
+.v-spec-tree .hi{ color: var(--accent); }
+
+/* Right editorial details */
+.spotlight-info{
+  display: flex;
+  flex-direction: column;
+}
+.info-meta{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-tertiary);
+  margin-bottom: 10px;
+}
+.info-dot{
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.info-title{
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.8vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.info-desc{
+  font-size: 15px;
+  color: var(--ink-secondary);
+  line-height: 1.75;
+  margin-bottom: 22px;
+}
+.info-features{
+  border-top: 1px solid var(--line);
+  margin-bottom: 22px;
+}
+.info-feat-row{
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+.info-feat-row .f-idx{
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-tertiary);
+  padding-top: 2px;
+}
+.info-feat-row strong{
+  color: var(--ink);
+  font-weight: 600;
+}
+.info-tags{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 24px;
+}
+.outline-tag{
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  border: 1px solid var(--line-strong);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.info-actions{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.cta-pill{
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background-color 0.16s, border-color 0.16s, color 0.16s;
+}
+.cta-pill.primary{
+  background: var(--accent);
+  color: #FFFFFF;
+}
+.cta-pill.primary:hover{ background: var(--accent-hover); }
+.cta-pill.secondary{
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  background: var(--surface);
+}
+.cta-pill.secondary:hover{
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* =========================================================
+ *  02 · Sticky Two-Column Editorial Index (Craft & Direction)
+ * ========================================================= */
+.sticky-split{
+  display: grid;
+  grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+  gap: 56px;
+  align-items: start;
+}
+.sticky-col{
+  position: sticky;
+  top: 88px;
+}
+.lang-mix-block{
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.lang-mix-label{
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-tertiary);
+  margin-bottom: 10px;
+}
+.lang-bar-track{
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  gap: 2px;
+  background: var(--surface-soft);
+  margin-bottom: 10px;
+}
+.lang-bar-seg{ height: 100%; border-radius: 999px; }
+.lang-legend{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+.lang-legend-item{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.editorial-list{
+  border-top: 1px solid var(--line);
+}
+.editorial-row{
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 18px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.ed-badge{
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.ed-kicker{
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-tertiary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.ed-title{
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 7px;
+}
+.ed-desc{
+  font-size: 14px;
+  color: var(--ink-secondary);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+.ed-pills{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ed-pill{
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  background: var(--surface-soft);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+/* =========================================================
+ *  03 · Heatmap (Open Editorial Sheet)
+ * ========================================================= */
+.heatmap-head{
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.hm-metrics{
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+.hm-metric{
+  display: flex;
+  flex-direction: column;
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+.hm-metric:first-child{ padding-left: 0; border-left: none; }
+.hm-metric-val{
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.hm-metric-lbl{
+  font-size: 12px;
+  color: var(--ink-tertiary);
+  margin-top: 3px;
+}
+
+.hm-sheet{
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 24px;
+}
+.hm-scroll{
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.hm-inner{
+  width: 100%;
+  min-width: 720px;
+}
+.hm-months{
+  display: grid;
+  grid-template-columns: repeat(var(--hm-weeks, 53), minmax(0, 1fr));
+  gap: 3px;
+  margin-bottom: 7px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-tertiary);
+}
+.hm-months span{ white-space: nowrap; }
+.hm-grid{
+  display: grid;
+  grid-template-rows: repeat(7, auto);
+  grid-template-columns: repeat(var(--hm-weeks, 53), minmax(0, 1fr));
+  grid-auto-flow: column;
+  gap: 3px;
+}
+.hm-cell{
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+  background: var(--hm-0);
+}
+.hm-cell[data-lv="1"]{ background: var(--hm-1); }
+.hm-cell[data-lv="2"]{ background: var(--hm-2); }
+.hm-cell[data-lv="3"]{ background: var(--hm-3); }
+.hm-cell[data-lv="4"]{ background: var(--hm-4); }
+.hm-cell:hover{
+  outline: 1.5px solid var(--ink);
+  outline-offset: 0.5px;
+}
+.hm-foot{
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.hm-legend{
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--ink-tertiary);
+}
+.hm-swatch{
+  width: 11px;
+  height: 11px;
+  border-radius: 2.5px;
+}
+.hm-fallback{ width: 100%; border-radius: 10px; }
+
+/* =========================================================
+ *  04 · Collapsible Tabular Repository Archive
+ * ========================================================= */
+.archive-head{
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.archive-controls{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.archive-body{
+  margin-top: 28px;
+  display: none;
+}
+.archive-body.open{ display: block; }
+.archive-filters{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+.filter-pill{
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  transition: border-color 0.16s, color 0.16s, background-color 0.16s;
+}
+.filter-pill:hover{ color: var(--ink); border-color: var(--ink-tertiary); }
+.filter-pill.active{
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.filter-pill span{
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.72;
+  margin-left: 4px;
+}
+
+.repo-table{
+  border-top: 1px solid var(--line);
+}
+.repo-row{
+  display: grid;
+  grid-template-columns: 44px minmax(150px, 0.9fr) minmax(0, 1.8fr) 120px 104px 24px;
+  gap: 16px;
+  align-items: center;
+  padding: 15px 6px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.15s ease;
+}
+.repo-row:hover{
+  background: var(--surface-soft);
+}
+.repo-idx{
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-tertiary);
+}
+.repo-name{
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.repo-row:hover .repo-name{ color: var(--accent); }
+.repo-desc{
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.repo-lang{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.repo-date{
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-tertiary);
+  text-align: right;
+}
+.repo-go{
+  color: var(--ink-tertiary);
+  text-align: right;
+  font-size: 13px;
+}
+
+/* =========================================================
+ *  Footer & Floating Back-to-Top Pill
+ * ========================================================= */
 footer{
-  border-top:1px solid var(--border);
-  padding:36px 0;margin-top:40px;
+  border-top: 1px solid var(--line);
+  padding: 28px 0 64px;
 }
-.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;color:var(--text-tertiary);font-size:13px}
-.foot a{color:var(--text-secondary)}
-.foot a:hover{color:var(--accent)}
-.foot-links{display:flex;gap:18px}
-
-/* reveal on scroll */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-
-@media(max-width:640px){
-  .nav-links{display:none}
-  section{padding:60px 0}
-  .glass{padding:20px}
+.foot-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-tertiary);
 }
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
+.foot-links{
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.foot-links a{ color: var(--ink-secondary); }
+.foot-links a:hover{ color: var(--accent); }
+
+.to-top{
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.16s, color 0.16s;
+}
+.to-top.show{
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+.to-top:hover{
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* =========================================================
+ *  Responsive Breakpoints
+ * ========================================================= */
+@media (max-width: 1024px){
+  .wrap{ padding: 0 24px; }
+  .hero-grid{
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .specimen-board{
+    border-left: none;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+    padding-top: 28px;
+  }
+  .spotlight-grid{
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .sticky-split{
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .sticky-col{ position: static; }
+  .repo-row{
+    grid-template-columns: 36px minmax(120px, 1fr) minmax(0, 1.5fr) 100px 20px;
+  }
+  .repo-date{ display: none; }
+}
+
+@media (max-width: 640px){
+  .wrap{ padding: 0 18px; }
+  .nav-links{ display: none; }
+  .hero{ padding: 36px 0 44px; }
+  .band{ padding: 48px 0; }
+  .specimen-grid{ grid-template-columns: 1fr; }
+  .specimen-plate.is-lead{
+    grid-column: span 1;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .v-banner-dark{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .v-banner-dark img{ width: 92px; height: 92px; }
+  .v-mini-grid{ grid-template-columns: 1fr; }
+  .stage-inner{ padding: 18px; min-height: auto; }
+  .hm-sheet{ padding: 16px; }
+  .repo-row{
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .repo-desc, .repo-go{ display: none; }
+  .to-top{ display: none; }
 }
 </style>
 </head>
 <body>
-<canvas id="bgCanvas"></canvas>
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-<!-- ===== Navigation ===== -->
-<nav class="nav">
-  <a class="nav-brand" href="#top"><span class="dot"></span>Mikhailtail</a>
-  <div class="nav-links">
-    <a href="#work" data-i18n="nav.work">项目</a>
-    <a href="#contrib" data-i18n="nav.contrib">贡献</a>
-    <a href="#stack" data-i18n="nav.stack">技术栈</a>
+
+<!-- ===== Header ===== -->
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="MikhailTail Home">MikhailTail</a>
+
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#projects" data-i18n="nav.projects">项目</a>
+        <a href="#craft" data-i18n="nav.craft">方向</a>
+        <a href="#heatmap" data-i18n="nav.heatmap">热力图</a>
+        <a href="#archive" data-i18n="nav.archive">仓库</a>
+      </nav>
+      <div class="nav-controls">
+        <button class="pill-ctrl" id="themeBtn" type="button" aria-label="Switch appearance">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span id="themeText">自动</span>
+        </button>
+        <button class="pill-ctrl mono" id="langBtn" type="button" aria-label="Switch language">EN</button>
+      </div>
+    </div>
   </div>
-  <div class="nav-actions">
-    <button class="lang-btn" id="langToggle" aria-label="Switch language">EN</button>
-    <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
-      <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-      <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    </button>
-  </div>
-</nav>
+</header>
 
 <main id="top">
-  <!-- ===== Hero ===== -->
-  <section class="hero wrap">
-    <img class="hero-avatar" id="avatar" src="https://github.com/Mikhailtail.png" alt="avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"/>
-    <div style="display:none;width:120px;height:120px;border-radius:50%;place-items:center;background:var(--accent);color:#fff;font-size:48px;font-weight:700;margin:0 auto 24px;box-shadow:var(--shadow-lg)">M</div>
-    <div class="hero-greeting" data-i18n="hero.greeting">Hello, I'm</div>
-    <h1 id="heroName">Mikhailtail</h1>
-    <p class="hero-tag">
-      <span data-i18n="hero.tag1">全栈开发者 · 热爱用代码构建有用的产品</span>
-      <br /><span class="typed" id="typed"></span>
-    </p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="#work">
-        <span data-i18n="hero.cta1">查看项目</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="btn btn-ghost" href="https://github.com/Mikhailtail" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.35.77 1.05.77 2.12v3.14c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-        <span>GitHub</span>
-      </a>
-    </div>
-    <div class="hero-stats">
-      <div class="hstat"><div class="num" id="statRepos">—</div><div class="lbl" data-i18n="stat.repos">公开仓库</div></div>
-      <div class="hstat"><div class="num" id="statStars">—</div><div class="lbl" data-i18n="stat.stars">获 Star</div></div>
-      <div class="hstat"><div class="num" id="statFollowers">—</div><div class="lbl" data-i18n="stat.followers">关注者</div></div>
-      <div class="hstat"><div class="num" id="statGists">—</div><div class="lbl" data-i18n="stat.gists">Gists</div></div>
-    </div>
-    <div class="scroll-hint">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  <!-- ===== Hero: Asymmetric Open Editorial Split ===== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-left">
+        <div class="hero-eyebrow" data-i18n="hero.eyebrow">GitHub · @MikhailTail</div>
+        <h1 class="hero-h1" data-i18n="hero.h1">我是 MikhailTail</h1>
+        <div class="hero-bio">
+          <p data-i18n="hero.p1">独立开发者与工程实验者。偏爱本地优先、结构清晰且打开即用的软件——近期主要在打磨桌面端 AI Agent 工作台与多智能体 Swarm 协作工具。</p>
+          <p data-i18n="hero.p2">除了 AI 工程，也会写零依赖浏览器象棋引擎、离线游戏图鉴、企业 RAG 答题小程序，以及记录菜谱与探店的美食博客。</p>
+        </div>
+
+        <div class="hero-links">
+          <a class="social-pill" href="https://github.com/MikhailTail" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.35.77 1.05.77 2.12v3.14c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="social-pill" href="https://mikhailtail.github.io/don-t-starve-wiki/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span data-i18n="hero.btnWiki">饥荒在线图鉴</span>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="stat-primary-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span data-i18n="stat.primary">近一年 GitHub 提交</span>
+            </div>
+            <div class="stat-primary-num" id="heroCommits">137</div>
+          </div>
+
+          <div class="stat-secondary-row">
+            <div>
+              <div class="stat-sub-lbl" data-i18n="stat.repos">公开仓库</div>
+              <div class="stat-sub-val" id="heroRepos">8</div>
+            </div>
+            <div>
+              <div class="stat-sub-lbl" data-i18n="stat.days">活跃天数</div>
+              <div class="stat-sub-val" id="heroDays">21</div>
+            </div>
+            <div>
+              <div class="stat-sub-lbl" data-i18n="stat.since">持续更新</div>
+              <div class="stat-sub-val" id="heroSince">2023–2026</div>
+            </div>
+          </div>
+
+          <div class="hero-jump-row">
+            <a class="hero-jump" href="#projects" data-i18n="hero.jump">看看最近在做什么 ↓</a>
+            <span class="hero-jump-hint" data-i18n="hero.jumpHint">点击右侧标本卡片，直达项目详情</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Original Visual Signature: Quiet Studio Specimen Board (Reusing Real Project Art) -->
+      <div class="specimen-board" aria-label="Featured project specimens">
+        <div class="specimen-head">
+          <span class="specimen-kicker" data-i18n="spec.kicker">Studio Specimens · 作品标本</span>
+          <span class="specimen-note" data-i18n="spec.note">按各自原画与形态呈现</span>
+        </div>
+
+        <div class="specimen-grid">
+          <!-- Specimen 01: Mutark -->
+          <button class="specimen-plate is-lead" type="button" data-jump-project="0">
+            <img class="plate-art" src="assets/mutark-icon.png" alt="Mutark original icon" />
+            <div class="plate-body">
+              <div class="plate-top">
+                <span class="plate-num">01 / AI WORKBENCH</span>
+                <span class="plate-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="plate-title">Mutark</div>
+              <p class="plate-desc" data-i18n="spec.mutarkDesc">自研桌面端 AI Agent 工作台，融合可视化 Swarm 多智能体协作、移动端巡检与 IM 接入。</p>
+              <div class="plate-tags">
+                <span class="mini-tag">Electron 42</span>
+                <span class="mini-tag">Bun</span>
+                <span class="mini-tag">React</span>
+                <span class="mini-tag">TypeScript</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Specimen 02: Chess Trainer -->
+          <button class="specimen-plate" type="button" data-jump-project="2">
+            <div class="plate-art-chess">
+              <img src="assets/chess-icon.png" alt="Chess Trainer original artwork" />
+              <div class="plate-art-chess-text">
+                <span class="plate-art-chess-k">ZERO-DEP</span>
+                <span class="plate-art-chess-t" data-i18n="spec.chessArt">5 档 AI · 完整棋规</span>
+              </div>
+            </div>
+            <div class="plate-body">
+              <div class="plate-top">
+                <span class="plate-num">02 / GAME ENGINE</span>
+                <span class="plate-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="plate-title" data-i18n="spec.chessTitle">Chess Trainer · 象棋训练器</div>
+              <p class="plate-desc" data-i18n="spec.chessDesc">单文件 Canvas 棋盘，支持 Negamax α-β 对弈、局面评估与经典开局库。</p>
+            </div>
+          </button>
+
+          <!-- Specimen 03: Don't Starve Wiki -->
+          <button class="specimen-plate" type="button" data-jump-project="3">
+            <div class="plate-art-wiki">
+              <div class="plate-wiki-row">
+                <div class="plate-wiki-imgs">
+                  <img src="assets/ds-img-002.webp" alt="Wilson" />
+                  <img src="assets/ds-img-003.webp" alt="Willow" />
+                  <img src="assets/ds-img-004.webp" alt="Wolfgang" />
+                  <img src="assets/ds-img-005.webp" alt="Wendy" />
+                </div>
+                <span class="plate-wiki-chip">Live</span>
+              </div>
+              <div class="plate-wiki-row">
+                <div class="plate-wiki-imgs">
+                  <img src="assets/ds-img-093.webp" alt="肉丸" />
+                  <img src="assets/ds-img-091.webp" alt="暖石" />
+                  <img src="assets/ds-img-086.webp" alt="火坑" />
+                </div>
+                <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-tertiary)">116 WebP</span>
+              </div>
+            </div>
+            <div class="plate-body">
+              <div class="plate-top">
+                <span class="plate-num">03 / OFFLINE WIKI</span>
+                <span class="plate-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="plate-title" data-i18n="spec.wikiTitle">饥荒单机版 Wiki</div>
+              <p class="plate-desc" data-i18n="spec.wikiDesc">19 位角色、四季攻略与烹饪配方速查，零框架单文件秒开。</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="specimen-foot">
+          <span data-i18n="spec.more">更多作品直达：</span>
+          <div class="specimen-quick-links">
+            <button class="quick-chip" type="button" data-jump-project="1">swarm</button>
+            <button class="quick-chip" type="button" data-jump-project="4" data-i18n="spec.qMini">AI 闯关小程序</button>
+            <button class="quick-chip" type="button" data-jump-project="5" data-i18n="spec.qBlog">食光记博客</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ===== Contribution heatmap ===== -->
-  <section id="contrib" class="wrap reveal">
-    <div class="sec-head">
-      <div class="sec-eyebrow" data-i18n="contrib.eyebrow">Activity</div>
-      <h2 class="sec-title" data-i18n="contrib.title">贡献热力图</h2>
-      <p class="sec-sub" data-i18n="contrib.sub">过去一年在 GitHub 上的提交足迹。</p>
-    </div>
-    <div class="glass">
-      <img class="heatmap-img" id="heatmap" src="https://github-contributions.vercel.app/api/Mikhailtail" alt="GitHub contributions" onerror="this.onerror=null;this.src='https://ghchart.rshah.org/Mikhailtail'" />
+  <!-- ===== 01 · Projects Spotlight ===== -->
+  <section id="projects" class="band">
+    <div class="wrap">
+      <div class="spotlight-head">
+        <div>
+          <div class="band-kicker" data-i18n="p.kicker">01 / 项目</div>
+          <h2 class="band-h2" data-i18n="p.title">精选项目与实验</h2>
+        </div>
+        <div class="spotlight-pager">
+          <span class="pager-counter" id="pagerCounter">01 / 06</span>
+          <button class="pager-btn" id="prevProj" type="button" aria-label="Previous project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="pager-btn" id="nextProj" type="button" aria-label="Next project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="project-tabs" id="projectTabs" role="tablist" aria-label="Featured projects"></div>
+
+      <div class="spotlight-grid">
+        <div class="visual-stage" id="spotlightVisual"></div>
+        <div class="spotlight-info" id="spotlightInfo"></div>
+      </div>
     </div>
   </section>
 
-  <!-- ===== Projects ===== -->
-  <section id="work" class="wrap reveal">
-    <div class="sec-head">
-      <div class="sec-eyebrow" data-i18n="work.eyebrow">Selected Work</div>
-      <h2 class="sec-title" data-i18n="work.title">精选项目</h2>
-      <p class="sec-sub" data-i18n="work.sub">置顶我投入最多精力的仓库，其余在下方按更新时间排列。</p>
+  <!-- ===== 02 · Craft & Direction (Sticky 2-Column Editorial List) ===== -->
+  <section id="craft" class="band">
+    <div class="wrap sticky-split">
+      <div class="sticky-col">
+        <div class="band-kicker" data-i18n="c.kicker">02 / 方向</div>
+        <h2 class="band-h2" data-i18n="c.title">技术方向与关注点</h2>
+        <p class="band-sub" data-i18n="c.sub">偏爱低摩擦、本地可运行、交付路径短的工程方式——从多 Agent 桌面工具到零依赖纯原生 Web 应用。</p>
+
+        <div class="lang-mix-block">
+          <div class="lang-mix-label" data-i18n="c.langMix">公开仓库语言分布</div>
+          <div class="lang-bar-track" id="langBarTrack"></div>
+          <div class="lang-legend" id="langLegend"></div>
+        </div>
+      </div>
+
+      <div class="editorial-list">
+        <article class="editorial-row">
+          <div class="ed-badge">AI</div>
+          <div>
+            <div class="ed-kicker">01 · MULTI-AGENT &amp; RAG</div>
+            <h3 class="ed-title" data-i18n="c.r1t">AI Agent 工作台与多智能体协作</h3>
+            <p class="ed-desc" data-i18n="c.r1d">探索桌面端 Agent 编排、Swarm 蜂巢协作面板、跨平台插件规范，以及结合企业私有文档的 Chroma RAG 出题与评估闭环。</p>
+            <div class="ed-pills">
+              <span class="ed-pill">Swarm Orchestration</span>
+              <span class="ed-pill">MCP / Skills</span>
+              <span class="ed-pill">LangChain</span>
+              <span class="ed-pill">DeepSeek</span>
+              <span class="ed-pill">Chroma</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="editorial-row">
+          <div class="ed-badge">UI</div>
+          <div>
+            <div class="ed-kicker">02 · DESKTOP &amp; INTERACTIVE WEB</div>
+            <h3 class="ed-title" data-i18n="c.r2t">桌面应用与零依赖交互引擎</h3>
+            <p class="ed-desc" data-i18n="c.r2d">既用 Electron + React + TypeScript 构建复杂桌面工具，也享受用单个原生 HTML + Canvas 写出完整象棋 AI 引擎或离线游戏图鉴。</p>
+            <div class="ed-pills">
+              <span class="ed-pill">TypeScript</span>
+              <span class="ed-pill">React</span>
+              <span class="ed-pill">Electron 42</span>
+              <span class="ed-pill">HTML5 Canvas</span>
+              <span class="ed-pill">Taro 4</span>
+              <span class="ed-pill">VitePress</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="editorial-row">
+          <div class="ed-badge">OPS</div>
+          <div>
+            <div class="ed-kicker">03 · RUNTIME &amp; EDGE DELIVERY</div>
+            <h3 class="ed-title" data-i18n="c.r3t">轻量化服务与边缘托管</h3>
+            <p class="ed-desc" data-i18n="c.r3d">用 Bun、FastAPI 保持本地和服务端响应敏捷，搭配 Cloudflare 安全防护、Tunnel 穿透与 GitHub Pages 快速发布作品。</p>
+            <div class="ed-pills">
+              <span class="ed-pill">Bun</span>
+              <span class="ed-pill">Python / FastAPI</span>
+              <span class="ed-pill">Node.js</span>
+              <span class="ed-pill">Cloudflare</span>
+              <span class="ed-pill">GitHub Pages</span>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
-    <div class="filter-bar" id="filterBar">
-      <button class="chip active" data-filter="featured" data-i18n="filter.featured">精选</button>
-      <button class="chip" data-filter="all" data-i18n="filter.all">全部</button>
-      <button class="chip" data-filter="lang" data-i18n="filter.lang">按语言</button>
-    </div>
-    <div class="grid" id="projectGrid"></div>
   </section>
 
-  <!-- ===== Tech stack ===== -->
-  <section id="stack" class="wrap reveal">
-    <div class="sec-head">
-      <div class="sec-eyebrow" data-i18n="stack.eyebrow">Toolbox</div>
-      <h2 class="sec-title" data-i18n="stack.title">技术栈</h2>
+  <!-- ===== 03 · Heatmap ===== -->
+  <section id="heatmap" class="band">
+    <div class="wrap">
+      <div class="heatmap-head">
+        <div>
+          <div class="band-kicker" data-i18n="h.kicker">03 / 热力图</div>
+          <h2 class="band-h2" data-i18n="h.title">热力图</h2>
+          <p class="band-sub" data-i18n="h.sub">每日 GitHub 提交轨迹，悬停任意方格查看具体日期与提交次数。</p>
+        </div>
+        <div class="hm-metrics">
+          <div class="hm-metric">
+            <span class="hm-metric-val" id="actTotal">—</span>
+            <span class="hm-metric-lbl" data-i18n="h.total">近一年提交</span>
+          </div>
+          <div class="hm-metric">
+            <span class="hm-metric-val" id="actDays">—</span>
+            <span class="hm-metric-lbl" data-i18n="h.days">活跃天数</span>
+          </div>
+          <div class="hm-metric">
+            <span class="hm-metric-val" id="actMax">—</span>
+            <span class="hm-metric-lbl" data-i18n="h.max">单日最高</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hm-sheet">
+        <div class="hm-scroll" id="heatmapContainer">
+          <div class="hm-inner" id="hmInner">
+            <div class="hm-months" id="hmMonths"></div>
+            <div class="hm-grid" id="hmGrid"></div>
+          </div>
+        </div>
+        <div class="hm-foot">
+          <span id="hmHoverText" data-i18n="h.hoverHint">将鼠标移至方格上查看每日提交详情</span>
+          <div class="hm-legend" aria-hidden="true">
+            <span data-i18n="h.less">少</span>
+            <span class="hm-swatch" style="background:var(--hm-0)"></span>
+            <span class="hm-swatch" style="background:var(--hm-1)"></span>
+            <span class="hm-swatch" style="background:var(--hm-2)"></span>
+            <span class="hm-swatch" style="background:var(--hm-3)"></span>
+            <span class="hm-swatch" style="background:var(--hm-4)"></span>
+            <span data-i18n="h.more">多</span>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="tech-grid" id="techGrid"></div>
+  </section>
+
+  <!-- ===== 04 · Collapsible Tabular Repository Archive ===== -->
+  <section id="archive" class="band">
+    <div class="wrap">
+      <div class="archive-head">
+        <div>
+          <div class="band-kicker" data-i18n="a.kicker">04 / 仓库</div>
+          <h2 class="band-h2" id="archiveHeading">全部公开仓库</h2>
+        </div>
+        <div class="archive-controls">
+          <button class="cta-pill secondary" id="archiveToggle" type="button" aria-expanded="false">
+            <span id="archiveToggleLabel">展开查看全部仓库</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="archive-body" id="archiveBody">
+        <div class="archive-filters" id="archiveFilters"></div>
+        <div class="repo-table" id="repoTable"></div>
+      </div>
+    </div>
   </section>
 </main>
 
 <!-- ===== Footer ===== -->
 <footer>
-  <div class="wrap foot">
-    <div>© <span id="year"></span> Mikhailtail · <span data-i18n="foot.rights">保留所有权利</span></div>
+  <div class="wrap foot-inner">
+    <div>GitHub / MikhailTail · <span id="footRepos">8</span> <span data-i18n="foot.repos">个仓库</span> · © <span id="year"></span> MikhailTail</div>
     <div class="foot-links">
-      <a href="https://github.com/Mikhailtail" target="_blank" rel="noopener">GitHub</a>
-      <a href="#top" data-i18n="foot.top">回到顶部</a>
+      <a href="https://github.com/MikhailTail" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://mikhailtail.github.io/don-t-starve-wiki/" target="_blank" rel="noopener" data-i18n="foot.wiki">饥荒图鉴</a>
+      <a href="#top" data-i18n="foot.top">回到顶部 ↑</a>
     </div>
-    <div data-i18n="foot.build">Built with vanilla HTML · Deployed on GitHub Pages</div>
   </div>
 </footer>
 
+<button class="to-top" id="toTopBtn" type="button" aria-label="Back to top" data-i18n="float.top">↑ 顶部</button>
+
 <script>
-/* =========================================================
- *  EDIT THIS: 把你想置顶的仓库名填进数组（和 GitHub 上的名字一致）
- * ========================================================= */
-const FEATURED_REPOS = [
-  // 'my-awesome-project',
-  // 'another-repo',
+const USERNAME = 'MikhailTail';
+
+const LANG_COLORS = {
+  TypeScript: '#3178C6',
+  Python: '#3572A5',
+  HTML: '#E34C26',
+  JavaScript: '#D99B06',
+  CSS: '#6366F1',
+  Vue: '#41B883',
+  Go: '#00ADD8',
+  Rust: '#DEA584',
+  Shell: '#22C55E'
+};
+
+/* Curated Featured Projects (Spotlight 01..06) */
+const SPOTLIGHT_PROJECTS = [
+  {
+    key: 'Mutark',
+    tab: { zh: 'Mutark', en: 'Mutark' },
+    title: { zh: 'Mutark · 桌面 AI Agent 工作台', en: 'Mutark · Desktop AI Agent Workbench' },
+    category: { zh: '桌面工作台 · 多智能体', en: 'Desktop Workbench · Multi-Agent' },
+    language: 'TypeScript',
+    updated_at: '2026-12-21T13:31:02Z',
+    repoUrl: 'https://github.com/MikhailTail/Mutark',
+    desc: {
+      zh: '面向软件工程与自动化流程的自研桌面端 AI Agent 工作台，打通桌面端、CLI、移动端远程巡检与 IM 渠道，让多 Agent 协作在本地可控落地。',
+      en: 'A self-built desktop AI Agent workbench uniting visual multi-agent Swarm collaboration, mobile remote supervision, and Desktop + CLI + IM engineering workflows.'
+    },
+    features: {
+      zh: [
+        ['可视化 Swarm 协作', '直观查看多 Agent 分工、任务状态与协作链路'],
+        ['多端协同与远程巡检', '桌面主控台配合 CLI、移动端与 IM 消息通道'],
+        ['现代桌面技术栈', '基于 Electron 42 + Bun + React + TypeScript 打造'],
+        ['可扩展插件体系', '内置技能市场与自定义连接器，兼容多模型切换']
+      ],
+      en: [
+        ['Visual Swarm Collaboration', 'Inspect multi-agent task assignment and coordination live'],
+        ['Multi-Surface Supervision', 'Unified Desktop, CLI, mobile monitoring, and IM bridge'],
+        ['Modern Desktop Stack', 'Built with Electron 42, Bun, React, and TypeScript'],
+        ['Extensible Plugin System', 'Supports custom skills, connectors, and multi-model routing']
+      ]
+    },
+    tags: ['Electron 42', 'Bun', 'React', 'TypeScript', 'Multi-Agent'],
+    caption: { zh: '原项目图标 · Mutark (Electron + Bun)', en: 'Original icon · Mutark (Electron + Bun)' },
+    renderVisual: (l) => `
+      <div class="stage-inner">
+        <div class="v-hero-row">
+          <img class="v-icon-lg" src="assets/mutark-icon.png" alt="Mutark icon" />
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent);margin-bottom:3px">DESKTOP · CLI · MOBILE · IM</div>
+            <div style="font-family:var(--font-display);font-size:20px;font-weight:700;letter-spacing:-0.02em">Mutark Workbench</div>
+            <div style="font-size:13px;color:var(--ink-secondary);margin-top:2px">${l==='zh'?'本地优先的多 Agent 工程自动化桌面环境':'Local-first multi-agent automation workspace'}</div>
+          </div>
+        </div>
+        <div class="v-mini-grid">
+          <div class="v-mini-cell">
+            <div class="v-mini-k">ORCHESTRATION</div>
+            <div class="v-mini-v">${l==='zh'?'Swarm 多智能体协作':'Swarm Orchestration'}</div>
+            <div class="v-mini-s">${l==='zh'?'可视化蜂巢面板与任务拆解':'Visual honeycomb task board'}</div>
+          </div>
+          <div class="v-mini-cell">
+            <div class="v-mini-k">REMOTE LINK</div>
+            <div class="v-mini-v">${l==='zh'?'移动端与 IM 巡检':'Mobile & IM Supervision'}</div>
+            <div class="v-mini-s">${l==='zh'?'随时查看执行进度并下发指令':'Monitor and steer runs anywhere'}</div>
+          </div>
+          <div class="v-mini-cell">
+            <div class="v-mini-k">RUNTIME</div>
+            <div class="v-mini-v">Electron 42 + Bun</div>
+            <div class="v-mini-s">${l==='zh'?'Windows x64 本地原生体验':'Fast local Windows x64 runtime'}</div>
+          </div>
+          <div class="v-mini-cell">
+            <div class="v-mini-k">ECOSYSTEM</div>
+            <div class="v-mini-v">${l==='zh'?'插件与技能扩展':'Plugins & Skills'}</div>
+            <div class="v-mini-s">${l==='zh'?'多语言 README · MIT 开源':'Multilingual docs · MIT License'}</div>
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    key: 'swarm',
+    tab: { zh: 'swarm', en: 'swarm' },
+    title: { zh: 'swarm · 通用多 Agent 协作插件', en: 'swarm · Universal Multi-Agent Plugin' },
+    category: { zh: '协作插件 · 调度运行时', en: 'Plugin Spec · Runtime' },
+    language: 'TypeScript',
+    updated_at: '2026-12-10T06:04:36Z',
+    repoUrl: 'https://github.com/MikhailTail/swarm',
+    desc: {
+      zh: '兼容 cc-haha、Claude Code 与 Mutark 插件体系的通用多 Agent Swarm 协作插件，沉淀协作技能规范、运行时核心调度代码与 React 蜂巢可视化面板。',
+      en: 'Cross-ecosystem Swarm plugin compatible with cc-haha, Claude Code, and Mutark — providing orchestration skill specs, scheduling runtime, and a React honeycomb panel.'
+    },
+    features: {
+      zh: [
+        ['跨生态插件清单', '提供标准 plugin.json 与 marketplace.json，支持仓库直装'],
+        ['Swarm 协作技能规范', '通过 SKILL.md 约束角色分工、协调机制与收敛标准'],
+        ['调度运行时源码', '独立 runtime/swarm 模块负责多 Agent 生命周期调度'],
+        ['React 蜂巢可视化', 'desktop/features/swarm 提供直观的协作状态面板']
+      ],
+      en: [
+        ['Portable Plugin Manifest', 'Standard plugin.json & marketplace.json for direct GitHub install'],
+        ['Orchestration Skill Spec', 'Structured SKILL.md defining roles, handoffs, and convergence'],
+        ['Core Swarm Runtime', 'Modular runtime/swarm source for lifecycle scheduling'],
+        ['React Honeycomb Panel', 'Visual desktop/features/swarm UI for agent monitoring']
+      ]
+    },
+    tags: ['TypeScript', 'React', 'Swarm Runtime', 'Plugin Spec'],
+    caption: { zh: '仓库结构 · 兼容 cc-haha / Claude Code / Mutark', en: 'Repository layout · cc-haha / Claude Code / Mutark' },
+    renderVisual: (l) => `
+      <div class="stage-inner">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent);margin-bottom:6px">PLUGIN ARCHITECTURE</div>
+          <div style="font-family:var(--font-display);font-size:19px;font-weight:700">${l==='zh'?'一套规范，适配三套 Agent 生态':'One specification across three agent ecosystems'}</div>
+        </div>
+        <div class="v-spec-tree"><strong>swarm/</strong>
+├── .claude-plugin/
+│   ├── <span class="hi">plugin.json</span>           # ${l==='zh'?'标准插件清单':'Standard plugin manifest'}
+│   └── marketplace.json      # ${l==='zh'?'GitHub 仓库直装索引':'Direct marketplace index'}
+├── skills/swarm-orchestration/
+│   └── <span class="hi">SKILL.md</span>              # ${l==='zh'?'Swarm 多 Agent 协作规范':'Swarm orchestration skill'}
+├── <span class="hi">runtime/swarm/</span>            # ${l==='zh'?'运行时核心调度源码':'Core scheduling runtime'}
+└── <span class="hi">desktop/features/swarm/</span>   # ${l==='zh'?'React 蜂巢可视化面板':'React honeycomb panel UI'}</div>
+      </div>`
+  },
+  {
+    key: 'chess',
+    tab: { zh: 'Chess', en: 'Chess' },
+    title: { zh: 'Chess Trainer · 象棋训练器', en: 'Chess Trainer · Browser Chess Engine' },
+    category: { zh: '原生 Canvas · 棋类 AI', en: 'Canvas Engine · Game AI' },
+    language: 'HTML',
+    updated_at: '2026-09-07T09:24:23Z',
+    repoUrl: 'https://github.com/MikhailTail/chess',
+    desc: {
+      zh: '单文件、零外部依赖的浏览器国际象棋程序：将完整棋规校验、5 档难度 AI 对弈、胜率评估条与经典开局库全部装进一个原生 HTML 文件中。',
+      en: 'A single-file, zero-dependency browser chess trainer bundling complete chess rules, 5-tier Negamax + Alpha-Beta AI, live evaluation bar, and opening book.'
+    },
+    features: {
+      zh: [
+        ['完整国际象棋规则', '王车易位、吃过路兵、兵升变弹窗、将死/逼和与 50 回合和棋'],
+        ['5 档难度 AI 对手', '菜鸟到传奇五档搜索深度，基于 Negamax + Alpha-Beta 剪枝'],
+        ['实时评估与最佳着', '子力价值 + 位置分表，附带左侧胜率条与着法推荐'],
+        ['原生 Canvas & PWA', '单文件即开即玩，支持人机/双人对弈、悔棋与复盘']
+      ],
+      en: [
+        ['Complete Chess Rules', 'Castling, en passant, promotion modal, checkmate/stalemate & 50-move draw'],
+        ['5-Tier AI Difficulty', 'Rookie to Legend powered by Negamax with Alpha-Beta pruning'],
+        ['Live Engine Evaluation', 'Material + Piece-Square Tables with real-time win-rate bar & hints'],
+        ['Canvas & PWA Ready', 'Zero-dependency single HTML with AI/2P modes, undo, and move log']
+      ]
+    },
+    tags: ['HTML5 Canvas', 'Negamax α-β', 'Opening Book', 'Zero-Dep'],
+    caption: { zh: '复用原项目视觉图标 · chess-trainer/icons/icon-512.png', en: 'Original project artwork · chess-trainer/icons/icon-512.png' },
+    renderVisual: (l) => `
+      <div class="stage-inner">
+        <div class="v-banner-dark">
+          <img src="assets/chess-icon.png" alt="Chess Trainer original artwork" />
+          <div>
+            <div class="v-dark-kicker">CHESS TRAINER · SINGLE-FILE PWA</div>
+            <div class="v-dark-title">${l==='zh'?'棋盘 · 完整棋规 · 引擎评估':'Board · Full Rules · Engine Eval'}</div>
+            <p class="v-dark-sub">${l==='zh'?'原生 Canvas 绘制棋盘，内置菜鸟 / 业余 / 好手 / 大师 / 传奇 5 档 AI 与开局书主变行棋。':'Native Canvas board with 5 AI levels (Rookie to Legend), live win-rate bar, and opening book lines.'}</p>
+          </div>
+        </div>
+        <div class="v-mini-grid">
+          <div class="v-mini-cell">
+            <div class="v-mini-k">SEARCH ENGINE</div>
+            <div class="v-mini-v">Negamax + Alpha-Beta</div>
+            <div class="v-mini-s">${l==='zh'?'子力评估 + 位置分表 (PST)':'Material + Piece-Square Tables'}</div>
+          </div>
+          <div class="v-mini-cell">
+            <div class="v-mini-k">MODES &amp; TOOLS</div>
+            <div class="v-mini-v">${l==='zh'?'人机 / 双人 · 最佳着推荐':'AI / 2P · Best Move Hints'}</div>
+            <div class="v-mini-s">${l==='zh'?'完整棋谱记录、悔棋与开局识别':'Move history, undo & opening detection'}</div>
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    key: 'don-t-starve-wiki',
+    tab: { zh: '饥荒图鉴', en: 'DS Wiki' },
+    title: { zh: '饥荒单机版 Wiki · 生存指南', en: "Don't Starve · Offline Survival Wiki" },
+    category: { zh: '离线单页 · 在线可访问', en: 'Offline Static · Live Site' },
+    language: 'HTML',
+    updated_at: '2026-08-19T06:15:55Z',
+    repoUrl: 'https://github.com/MikhailTail/don-t-starve-wiki',
+    liveUrl: 'https://mikhailtail.github.io/don-t-starve-wiki/',
+    desc: {
+      zh: '《Don\'t Starve》单机版离线静态速查图鉴，覆盖角色属性、四季生存策略、洞穴探索、生物图鉴与烹饪锅配方，全部原图经 WebP 雪碧图优化。',
+      en: "An offline single-file survival guide for Don't Starve covering all characters, seasonal survival, caves, creatures, and Crock Pot recipes — optimized with WebP sprite sheets."
+    },
+    features: {
+      zh: [
+        ['19 位角色与 116 张原画', '完整收录单机角色特性、道具武器与生物图鉴原图'],
+        ['四季与烹饪锅速查', '秋冬春夏应对策略、Boss 预警与高性价比料理配方'],
+        ['WebP 雪碧图优化', '通过 Node.js + sharp 合并 8 张板块雪碧图，极速加载'],
+        ['单文件离线体验', '支持全局实时搜索、可展开详情卡片与深浅色模式']
+      ],
+      en: [
+        ['19 Characters & 116 Art Assets', 'Full character stats, tools, creatures, and original illustrations'],
+        ['Seasons & Crock Pot Recipes', 'Four-season prep, boss counters, and top hunger recipes'],
+        ['WebP Sprite Optimization', '8 section sprite sheets built with Node.js + sharp for instant load'],
+        ['Single-File Offline UX', 'Global search, expandable cards, and light/dark themes']
+      ]
+    },
+    tags: ['Vanilla HTML', 'WebP Sprites', 'Global Search', 'GitHub Pages'],
+    caption: { zh: '复用原项目素材 · don-t-starve-wiki 原画与图标', en: 'Original illustrations reused from don-t-starve-wiki' },
+    renderVisual: (l) => `
+      <div class="stage-inner">
+        <div class="v-hero-row">
+          <img class="v-icon-lg" src="assets/ds-icon.png" alt="Don't Starve Wiki icon" />
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--signal);margin-bottom:3px">LIVE DEMO · OFFLINE WIKI</div>
+            <div style="font-family:var(--font-display);font-size:19px;font-weight:700">${l==='zh'?'饥荒单机版生存图鉴':'Don\'t Starve Survival Guide'}</div>
+            <div style="font-size:12.5px;color:var(--ink-secondary)">${l==='zh'?'角色 · 道具 · 四季 · 洞穴 · 烹饪配方一站速查':'Characters · Gear · Seasons · Caves · Recipes'}</div>
+          </div>
+        </div>
+        <div class="v-wiki-cast">
+          <div class="v-wiki-portraits">
+            <img src="assets/ds-img-002.webp" alt="Wilson" />
+            <img src="assets/ds-img-003.webp" alt="Willow" />
+            <img src="assets/ds-img-004.webp" alt="Wolfgang" />
+            <img src="assets/ds-img-005.webp" alt="Wendy" />
+            <img src="assets/ds-img-006.webp" alt="WX-78" />
+          </div>
+          <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-secondary)">${l==='zh'?'19 角色 · 116 原图':'19 Chars · 116 Assets'}</span>
+        </div>
+        <div class="v-wiki-list">
+          <div class="v-wiki-row">
+            <div class="v-wiki-row-l">
+              <img src="assets/ds-img-093.webp" alt="肉丸" />
+              <div>
+                <div style="font-size:13.5px;font-weight:600">${l==='zh'?'肉丸 · 烹饪锅基础配方':'Meatballs · Crock Pot Staple'}</div>
+                <div style="font-size:12px;color:var(--ink-tertiary)">${l==='zh'?'任意 1 肉 + 3 填充物 · 最省材回饥饿':'Any 1 meat + 3 fillers · best hunger ratio'}</div>
+              </div>
+            </div>
+            <span class="plate-wiki-chip">${l==='zh'?'+62.5 饥饿':'+62.5'}</span>
+          </div>
+          <div class="v-wiki-row">
+            <div class="v-wiki-row-l">
+              <img src="assets/ds-img-091.webp" alt="暖石" />
+              <div>
+                <div style="font-size:13.5px;font-weight:600">${l==='zh'?'四季生存与防寒降温':'Seasonal Survival & Thermal Gear'}</div>
+                <div style="font-size:12px;color:var(--ink-tertiary)">${l==='zh'?'暖石、雨具与四季 Boss 应对指南':'Thermal stone, rain gear & boss counters'}</div>
+              </div>
+            </div>
+            <span class="plate-wiki-chip">${l==='zh'?'4 季节':'4 Seasons'}</span>
+          </div>
+          <div class="v-wiki-row">
+            <div class="v-wiki-row-l">
+              <img src="assets/ds-img-086.webp" alt="火坑" />
+              <div>
+                <div style="font-size:13.5px;font-weight:600">${l==='zh'?'零框架纯静态托管':'Zero-Framework Offline Build'}</div>
+                <div style="font-size:12px;color:var(--ink-tertiary)">${l==='zh'?'单文件 HTML + WebP 雪碧图秒开':'Single HTML + WebP sprites'}</div>
+              </div>
+            </div>
+            <span class="plate-wiki-chip">WebP</span>
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    key: 'mini-program',
+    tab: { zh: 'AI 闯关小程序', en: 'AI Quiz App' },
+    title: { zh: 'AI 闯关答题小程序', en: 'AI Quiz & Training Mini-Program' },
+    category: { zh: '企业培训 · RAG 应用', en: 'Enterprise RAG · WeChat' },
+    language: 'Python',
+    updated_at: '2026-09-02T01:54:58Z',
+    repoUrl: 'https://github.com/MikhailTail/mini-program',
+    desc: {
+      zh: '把企业内部制度、产品资料与 SOP 文档一键转化为微信闯关考核题：员工免注册即可答题，管理者直观定位团队知识薄弱点。',
+      en: 'Converts internal SOPs and product docs into gamified WeChat training quizzes via RAG — zero-signup access for staff and mastery diagnostics for managers.'
+    },
+    features: {
+      zh: [
+        ['免注册轻量接入', '以「设备 ID + 临时企业码」区分数据，内部开箱即用'],
+        ['企业私有资料库 RAG', 'Chroma + bge-small-zh 本地向量化，紧贴私有 SOP 精准出题'],
+        ['多题型 AI 出题', 'DeepSeek 自动生成单选、多选、判断与填空题'],
+        ['个人 + 团队双视角报告', '输出个人薄弱点分析与管理者视角的团队掌握度']
+      ],
+      en: [
+        ['Zero-Login Onboarding', 'Device ID + temporary org code for instant internal rollouts'],
+        ['Private SOP RAG Engine', 'Local Chroma + bge-small-zh embeddings over company docs'],
+        ['Multi-Format Quiz Gen', 'DeepSeek generates MCQ, true/false, and fill-in questions'],
+        ['Dual Analytics Views', 'Individual weakness reports plus team-wide mastery insights']
+      ]
+    },
+    tags: ['Taro 4', 'FastAPI', 'LangChain', 'DeepSeek', 'Chroma'],
+    caption: { zh: '核心数据流 · RAG 知识出题闭环', en: 'Core pipeline · Private RAG quiz loop' },
+    renderVisual: (l) => `
+      <div class="stage-inner">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent);margin-bottom:6px">ENTERPRISE RAG PIPELINE</div>
+          <div style="font-family:var(--font-display);font-size:19px;font-weight:700">${l==='zh'?'企业内部文档 → 微信闯关考核 → 薄弱点报告':'Company Docs → WeChat Quizzes → Mastery Insights'}</div>
+        </div>
+        <div class="v-spec-tree"><strong>[01] ${l==='zh'?'私有资料入库':'Ingest Docs'}</strong>   SOP / ${l==='zh'?'制度 / 产品手册':'Manuals'} → Chroma + bge-small-zh
+<strong>[02] ${l==='zh'?'AI 精准出题':'Quiz Gen'}</strong>      RAG ${l==='zh'?'召回片段':'Chunks'} → <span class="hi">DeepSeek</span> (${l==='zh'?'单选/多选/判断/填空':'MCQ / T-F / Blank'})
+<strong>[03] ${l==='zh'?'免登录答题':'WeChat Run'}</strong>    <span class="hi">Taro 4 (React)</span> · ${l==='zh'?'设备 ID + 企业码即刻闯关':'Instant Device + Org Code'}
+<strong>[04] ${l==='zh'?'双视角复盘':'Analytics'}</strong>     FastAPI → ${l==='zh'?'个人错题诊断 + 团队薄弱点报告':'Personal + Team gap reports'}</div>
+      </div>`
+  },
+  {
+    key: 'Blog',
+    tab: { zh: '食光记', en: 'Food Blog' },
+    title: { zh: '食光记 · 个人美食博客', en: 'Food & Recipe Blog' },
+    category: { zh: '生活记录 · 静态博客', en: 'Writing · VitePress' },
+    language: 'JavaScript',
+    updated_at: '2026-09-25T02:15:05Z',
+    repoUrl: 'https://github.com/MikhailTail/Blog',
+    desc: {
+      zh: '用 VitePress 与 Tailwind CSS 搭建的美食小站，记录家常菜谱、戚风烘焙、手冲咖啡参数以及街头巷尾的老面馆探店故事。',
+      en: 'A personal culinary blog built with VitePress and Tailwind CSS — documenting home-cooked recipes, baking notes, pour-over coffee, and neighborhood noodle shops.'
+    },
+    features: {
+      zh: [
+        ['家常菜谱存档', '红烧肉、清蒸鱼、热汤面等实操步骤与火候笔记'],
+        ['烘焙与饮品实验', '记录戚风蛋糕配比与手冲咖啡冲煮参数'],
+        ['城市巷尾探店', '收集值得二刷的三十年老面馆与宝藏小店'],
+        ['极简静态部署', 'VitePress + Tailwind 构建，产物可部署至任意静态平台']
+      ],
+      en: [
+        ['Home Cooking Archive', 'Practical steps for braised pork, steamed fish, and hot noodles'],
+        ['Baking & Coffee Notes', 'Chiffon cake ratios and pour-over brewing recipes'],
+        ['Local Food Gems', 'Notes on neighborhood noodle shops worth revisiting'],
+        ['Clean Static Output', 'Built with VitePress + Tailwind CSS for instant static hosting']
+      ]
+    },
+    tags: ['VitePress', 'Tailwind CSS', 'Markdown'],
+    caption: { zh: '内容目录 · 家常菜 / 烘焙 / 饮品 / 探店', en: 'Sections · Cooking / Baking / Coffee / Local Gems' },
+    renderVisual: (l) => `
+      <div class="stage-inner">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent);margin-bottom:6px">CULINARY ARCHIVE · VITEPRESS</div>
+          <div style="font-family:var(--font-display);font-size:21px;font-weight:700">${l==='zh'?'食光记 · 把每一餐写成笔记':'Food Notes · Every Meal Worth Keeping'}</div>
+        </div>
+        <div class="v-mini-grid">
+          <div class="v-mini-cell">
+            <div class="v-mini-k">01 · HOME COOKING</div>
+            <div class="v-mini-v">${l==='zh'?'家常菜':'Home Dishes'}</div>
+            <div class="v-mini-s">${l==='zh'?'红烧肉 · 清蒸鱼 · 热汤面':'Braised pork · Steamed fish · Noodles'}</div>
+          </div>
+          <div class="v-mini-cell">
+            <div class="v-mini-k">02 · BAKING</div>
+            <div class="v-mini-v">${l==='zh'?'烘焙甜点':'Baking'}</div>
+            <div class="v-mini-s">${l==='zh'?'戚风蛋糕配比与温控记录':'Chiffon cake & oven logs'}</div>
+          </div>
+          <div class="v-mini-cell">
+            <div class="v-mini-k">03 · BREWING</div>
+            <div class="v-mini-v">${l==='zh'?'手冲饮品':'Pour-Over Coffee'}</div>
+            <div class="v-mini-s">${l==='zh'?'豆种、水温与粉水比笔记':'Beans, grind & brew ratios'}</div>
+          </div>
+          <div class="v-mini-cell">
+            <div class="v-mini-k">04 · EXPLORE</div>
+            <div class="v-mini-v">${l==='zh'?'街巷探店':'Local Shops'}</div>
+            <div class="v-mini-s">${l==='zh'?'藏在巷子里的三十年老面馆':'30-year-old alley noodle shops'}</div>
+          </div>
+        </div>
+      </div>`
+  }
 ];
-const USERNAME = 'Mikhailtail';
-/* ======================================================= */
+
+/* Fallback descriptions for tabular repo archive */
+const REPO_DESC_MAP = {
+  'Mutark': { zh: '桌面端 AI Agent 工作台（Electron + Bun + React + TS）', en: 'Desktop AI Agent workbench (Electron + Bun + React + TS)' },
+  'swarm': { zh: '通用多 Agent Swarm 协作插件与蜂巢可视化面板', en: 'Universal multi-agent Swarm plugin & honeycomb UI' },
+  'chess': { zh: '单文件零依赖浏览器国际象棋引擎与 5 档 AI 训练器', en: 'Single-file zero-dep browser chess trainer with 5-tier AI' },
+  'don-t-starve-wiki': { zh: '饥荒单机版离线静态生存图鉴（WebP 雪碧图优化）', en: "Offline single-file Don't Starve survival wiki" },
+  'mini-program': { zh: '基于 Chroma RAG 与 DeepSeek 的企业 AI 闯关答题小程序', en: 'Enterprise RAG AI quiz WeChat mini-program' },
+  'Blog': { zh: '食光记 — 基于 VitePress 的家常菜谱与探店美食博客', en: 'Personal food & recipe blog built with VitePress' },
+  'Mikhailtail.github.io': { zh: '当前个人主页源码（纯原生单文件 HTML + GitHub Pages）', en: 'Source code of this personal homepage (GitHub Pages)' }
+};
 
 const I18N = {
   zh: {
-    'nav.work':'项目','nav.contrib':'贡献','nav.stack':'技术栈',
-    'hero.greeting':'你好，我是','hero.tag1':'全栈开发者 · 热爱用代码构建有用的产品',
-    'hero.cta1':'查看项目',
-    'stat.repos':'公开仓库','stat.stars':'获 Star','stat.followers':'关注者','stat.gists':'Gists',
-    'contrib.eyebrow':'Activity','contrib.title':'贡献热力图','contrib.sub':'过去一年在 GitHub 上的提交足迹。',
-    'work.eyebrow':'Selected Work','work.title':'精选项目','work.sub':'置顶我投入最多精力的仓库，其余在下方按更新时间排列。',
-    'filter.featured':'精选','filter.all':'全部','filter.lang':'按语言',
-    'stack.eyebrow':'Toolbox','stack.title':'技术栈',
-    'foot.rights':'保留所有权利','foot.top':'回到顶部','foot.build':'原生 HTML 构建 · 部署于 GitHub Pages',
-    'typed.1':'写 Vue / React 组件',
-    'typed.2':'搭 Node 服务',
-    'typed.3':'折腾部署与 CI',
-    'typed.4':'把想法变成能用的产品',
-    'load.error':'仓库加载失败，请稍后刷新',
-    'load.empty':'还没有仓库，去 GitHub 创建第一个吧'
+    'nav.projects': '项目',
+    'nav.craft': '方向',
+    'nav.heatmap': '热力图',
+    'nav.archive': '仓库',
+    'theme.auto': '自动',
+    'theme.light': '亮色',
+    'theme.dark': '暗色',
+    'hero.eyebrow': 'GitHub · @MikhailTail',
+    'hero.h1': '我是 MikhailTail',
+    'hero.p1': '独立开发者与工程实验者。偏爱本地优先、结构清晰且打开即用的软件——近期主要在打磨桌面端 AI Agent 工作台与多智能体 Swarm 协作工具。',
+    'hero.p2': '除了 AI 工程，也会写零依赖浏览器象棋引擎、离线游戏图鉴、企业 RAG 答题小程序，以及记录菜谱与探店的美食博客。',
+    'hero.btnWiki': '饥荒在线图鉴',
+    'stat.primary': '近一年 GitHub 提交',
+    'stat.repos': '公开仓库',
+    'stat.days': '活跃天数',
+    'stat.since': '持续更新',
+    'hero.jump': '看看最近在做什么 ↓',
+    'hero.jumpHint': '点击右侧标本卡片，直达项目详情',
+    'spec.kicker': 'Studio Specimens · 作品标本',
+    'spec.note': '按各自原画与形态呈现',
+    'spec.mutarkDesc': '自研桌面端 AI Agent 工作台，融合可视化 Swarm 多智能体协作、移动端巡检与 IM 接入。',
+    'spec.chessArt': '5 档 AI · 完整棋规',
+    'spec.chessTitle': 'Chess Trainer · 象棋训练器',
+    'spec.chessDesc': '单文件 Canvas 棋盘，支持 Negamax α-β 对弈、局面评估与经典开局库。',
+    'spec.wikiTitle': '饥荒单机版 Wiki',
+    'spec.wikiDesc': '19 位角色、四季攻略与烹饪配方速查，零框架单文件秒开。',
+    'spec.more': '更多作品直达：',
+    'spec.qMini': 'AI 闯关小程序',
+    'spec.qBlog': '食光记博客',
+    'p.kicker': '01 / 项目',
+    'p.title': '精选项目与实验',
+    'p.repoBtn': '查看 GitHub 仓库 ↗',
+    'p.liveBtn': '打开在线演示 ↗',
+    'p.updated': '最近更新',
+    'c.kicker': '02 / 方向',
+    'c.title': '技术方向与关注点',
+    'c.sub': '偏爱低摩擦、本地可运行、交付路径短的工程方式——从多 Agent 桌面工具到零依赖纯原生 Web 应用。',
+    'c.langMix': '公开仓库语言分布',
+    'c.r1t': 'AI Agent 工作台与多智能体协作',
+    'c.r1d': '探索桌面端 Agent 编排、Swarm 蜂巢协作面板、跨平台插件规范，以及结合企业私有文档的 Chroma RAG 出题与评估闭环。',
+    'c.r2t': '桌面应用与零依赖交互引擎',
+    'c.r2d': '既用 Electron + React + TypeScript 构建复杂桌面工具，也享受用单个原生 HTML + Canvas 写出完整象棋 AI 引擎或离线游戏图鉴。',
+    'c.r3t': '轻量化服务与边缘托管',
+    'c.r3d': '用 Bun、FastAPI 保持本地和服务端响应敏捷，搭配 Cloudflare 安全防护、Tunnel 穿透与 GitHub Pages 快速发布作品。',
+    'h.kicker': '03 / 热力图',
+    'h.title': '热力图',
+    'h.sub': '每日 GitHub 提交轨迹，悬停任意方格查看具体日期与提交次数。',
+    'h.total': '近一年提交',
+    'h.days': '活跃天数',
+    'h.max': '单日最高',
+    'h.hoverHint': '将鼠标移至方格上查看每日提交详情',
+    'h.unit': '次提交',
+    'h.less': '少',
+    'h.more': '多',
+    'a.kicker': '04 / 仓库',
+    'a.all': '全部',
+    'a.heading': '全部 {n} 个公开仓库',
+    'a.expand': '展开查看全部 {n} 个仓库',
+    'a.collapse': '收起仓库列表',
+    'foot.repos': '个仓库',
+    'foot.wiki': '饥荒图鉴',
+    'foot.top': '回到顶部 ↑',
+    'float.top': '↑ 顶部'
   },
   en: {
-    'nav.work':'Work','nav.contrib':'Activity','nav.stack':'Stack',
-    'hero.greeting':'Hello, I am','hero.tag1':'Full-stack developer · building useful things with code',
-    'hero.cta1':'View work',
-    'stat.repos':'Repos','stat.stars':'Stars','stat.followers':'Followers','stat.gists':'Gists',
-    'contrib.eyebrow':'Activity','contrib.title':'Contribution Graph','contrib.sub':'My commits over the past year on GitHub.',
-    'work.eyebrow':'Selected Work','work.title':'Featured Projects','work.sub':'The repos I care about most, with the rest below by recent activity.',
-    'filter.featured':'Featured','filter.all':'All','filter.lang':'By language',
-    'stack.eyebrow':'Toolbox','stack.title':'Tech Stack',
-    'foot.rights':'All rights reserved','foot.top':'Back to top','foot.build':'Built with vanilla HTML · Deployed on GitHub Pages',
-    'typed.1':'Writing Vue / React components',
-    'typed.2':'Building Node services',
-    'typed.3':'Tuning deploys & CI',
-    'typed.4':'Turning ideas into products',
-    'load.error':'Failed to load repos, please refresh',
-    'load.empty':'No repos yet'
+    'nav.projects': 'Projects',
+    'nav.craft': 'Focus',
+    'nav.heatmap': 'Heatmap',
+    'nav.archive': 'Repos',
+    'theme.auto': 'Auto',
+    'theme.light': 'Light',
+    'theme.dark': 'Dark',
+    'hero.eyebrow': 'GitHub · @MikhailTail',
+    'hero.h1': "I'm MikhailTail",
+    'hero.p1': 'Independent builder & software experimenter. I favor local-first, uncluttered tools — currently focused on desktop AI Agent workbenches and multi-agent Swarm collaboration.',
+    'hero.p2': 'Beyond AI engineering, I build zero-dependency browser chess engines, offline game survival wikis, private RAG quiz apps, and a food blog for home cooking and local noodle shops.',
+    'hero.btnWiki': "Don't Starve Wiki",
+    'stat.primary': 'Past-year GitHub commits',
+    'stat.repos': 'Public repos',
+    'stat.days': 'Active days',
+    'stat.since': 'Active span',
+    'hero.jump': 'See recent work ↓',
+    'hero.jumpHint': 'Click any specimen card on the right to jump in',
+    'spec.kicker': 'Studio Specimens',
+    'spec.note': 'Presented with original project art',
+    'spec.mutarkDesc': 'Self-built desktop AI Agent workbench with visual Swarm collaboration, mobile supervision, and IM bridges.',
+    'spec.chessArt': '5-Tier AI · Full Rules',
+    'spec.chessTitle': 'Chess Trainer',
+    'spec.chessDesc': 'Single-file Canvas board with Negamax α-β AI, live eval bar, and opening book.',
+    'spec.wikiTitle': "Don't Starve Wiki",
+    'spec.wikiDesc': '19 characters, seasonal survival & Crock Pot recipes in one offline file.',
+    'spec.more': 'More works:',
+    'spec.qMini': 'AI Quiz App',
+    'spec.qBlog': 'Food Blog',
+    'p.kicker': '01 / Projects',
+    'p.title': 'Selected Projects & Experiments',
+    'p.repoBtn': 'View on GitHub ↗',
+    'p.liveBtn': 'Open live demo ↗',
+    'p.updated': 'Updated',
+    'c.kicker': '02 / Focus',
+    'c.title': 'Craft & Technical Focus',
+    'c.sub': 'Short feedback loops, crisp structure, and tools that run cleanly on a local machine — from desktop multi-agent workbenches to single-file web craft.',
+    'c.langMix': 'Public repository language mix',
+    'c.r1t': 'AI Agent Workbenches & Multi-Agent Systems',
+    'c.r1d': 'Building desktop agent orchestration, Swarm honeycomb panels, cross-platform plugin specs, and private-doc RAG training loops.',
+    'c.r2t': 'Desktop Software & Zero-Dep Web Engines',
+    'c.r2d': 'Equally at home shipping Electron + React + TypeScript workspaces and crafting single-file HTML5 Canvas chess engines or offline wikis.',
+    'c.r3t': 'Lean Backends & Edge Delivery',
+    'c.r3d': 'Keeping services fast with Bun and FastAPI, protected and delivered via Cloudflare and GitHub Pages.',
+    'h.kicker': '03 / Heatmap',
+    'h.title': 'Heatmap',
+    'h.sub': 'Daily GitHub commit footprint. Hover any square to inspect date and commit count.',
+    'h.total': 'Past-year commits',
+    'h.days': 'Active days',
+    'h.max': 'Best day',
+    'h.hoverHint': 'Hover a day cell to inspect commits',
+    'h.unit': 'contributions',
+    'h.less': 'Less',
+    'h.more': 'More',
+    'a.kicker': '04 / Repositories',
+    'a.all': 'All',
+    'a.heading': 'All {n} public repositories',
+    'a.expand': 'Expand all {n} repositories',
+    'a.collapse': 'Collapse list',
+    'foot.repos': 'repos',
+    'foot.wiki': "Don't Starve Wiki",
+    'foot.top': 'Back to top ↑',
+    'float.top': '↑ Top'
   }
 };
 
 let lang = localStorage.getItem('lang') || 'zh';
-let allRepos = [];
-let currentFilter = 'featured';
+let themeMode = document.documentElement.getAttribute('data-theme-mode') || 'auto';
+let activeProjIdx = 0;
+let archiveOpen = false;
+let archiveLangFilter = 'all';
+let allRepos = Object.entries(REPO_DESC_MAP).map(([name, d], i) => ({
+  name,
+  html_url: `https://github.com/${USERNAME}/${name}`,
+  description: '',
+  language: (SPOTLIGHT_PROJECTS.find(p => p.key === name) || {}).language || 'HTML',
+  updated_at: (SPOTLIGHT_PROJECTS.find(p => p.key === name) || {}).updated_at || '2026-09-26T00:00:00Z',
+  stargazers_count: 0,
+  order: i
+}));
 
-/* ---------- i18n ---------- */
-function applyLang(){
-  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const k = el.getAttribute('data-i18n');
-    if(I18N[lang][k]) el.textContent = I18N[lang][k];
-  });
-  document.getElementById('langToggle').textContent = lang === 'zh' ? 'EN' : '中文';
-}
-document.getElementById('langToggle').addEventListener('click',()=>{
-  lang = lang === 'zh' ? 'en' : 'zh';
-  localStorage.setItem('lang',lang);
-  applyLang();
-  restartTyped();
-});
-
-/* ---------- Theme ---------- */
-const savedTheme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-setTheme(savedTheme);
-function setTheme(t){
-  document.documentElement.setAttribute('data-theme',t);
-  localStorage.setItem('theme',t);
-  document.getElementById('iconSun').style.display = t==='dark' ? 'block':'none';
-  document.getElementById('iconMoon').style.display = t==='dark' ? 'none':'block';
-  // swap heatmap theme
-  const hm = document.getElementById('heatmap');
-  hm.src = `https://github-contributions.vercel.app/api/${USERNAME}?theme=${t==='dark'?'dark':'default'}`;
-}
-document.getElementById('themeToggle').addEventListener('click',()=>{
-  const cur = document.documentElement.getAttribute('data-theme');
-  setTheme(cur==='dark'?'light':'dark');
-});
-
-/* ---------- Typed effect ---------- */
-const typedEl = document.getElementById('typed');
-let typedTimer;
-function restartTyped(){
-  clearTimeout(typedTimer);
-  const lines = [I18N[lang]['typed.1'],I18N[lang]['typed.2'],I18N[lang]['typed.3'],I18N[lang]['typed.4']];
-  let li=0, ci=0, del=false;
-  function tick(){
-    const line = lines[li];
-    typedEl.textContent = line.slice(0,ci);
-    if(!del && ci<line.length){ci++; typedTimer=setTimeout(tick,70);}
-    else if(!del && ci===line.length){del=true; typedTimer=setTimeout(tick,1600);}
-    else if(del && ci>0){ci--; typedTimer=setTimeout(tick,35);}
-    else{del=false; li=(li+1)%lines.length; typedTimer=setTimeout(tick,400);}
-  }
-  tick();
+function escapeHtml(s){
+  return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 }
 
-/* ---------- Fetch GitHub data ---------- */
-async function loadProfile(){
-  try{
-    const u = await fetch(`https://api.github.com/users/${USERNAME}`).then(r=>r.json());
-    document.getElementById('statRepos').textContent = u.public_repos ?? '—';
-    document.getElementById('statFollowers').textContent = u.followers ?? '—';
-    document.getElementById('statGists').textContent = u.public_gists ?? '—';
-    if(u.name && lang==='en') document.getElementById('heroName').textContent = u.name;
-    document.getElementById('avatar').src = u.avatar_url || `https://github.com/${USERNAME}.png`;
-  }catch(e){/* keep placeholders */}
-}
-async function loadRepos(){
-  try{
-    const repos = await fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`).then(r=>r.json());
-    if(!Array.isArray(repos)) throw new Error('bad');
-    allRepos = repos.filter(r=>!r.fork);
-    // stars total
-    const stars = allRepos.reduce((s,r)=>s+(r.stargazers_count||0),0);
-    document.getElementById('statStars').textContent = stars;
-    renderProjects();
-  }catch(e){
-    document.getElementById('projectGrid').innerHTML = `<div class="card"><p style="color:var(--text-secondary)">${I18N[lang]['load.error']}</p></div>`;
-  }
-}
-
-const LANG_COLORS = {
-  JavaScript:'#f1e05a',TypeScript:'#3178c6',Vue:'#41b883',HTML:'#e34c26',CSS:'#563d7c',
-  Python:'#3572A1',Java:'#b07219','C++':'#f34b7d','C#':'#178600',Go:'#00ADD8',Rust:'#dea584',
-  Shell:'#89e051',Dockerfile:'#384d54',Ruby:'#701513',PHP:'#4F5D91',Swift:'#F05138',Kotlin:'#A97BFF'
+/* =========================================================
+ *  Theme (Auto / Light / Dark cycle)
+ * ========================================================= */
+const THEME_ICONS = {
+  auto: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+  dark: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
 };
 
-function renderProjects(){
-  const grid = document.getElementById('projectGrid');
-  let list = [];
-  if(currentFilter==='featured'){
-    list = allRepos.filter(r=>FEATURED_REPOS.includes(r.name));
-    // if user hasn't configured featured yet, fall back to top starred
-    if(list.length===0) list = [...allRepos].sort((a,b)=>(b.stargazers_count||0)-(a.stargazers_count||0)).slice(0,4);
-  } else if(currentFilter==='all'){
-    list = allRepos;
-  } else {
-    // by language: group not implemented as chips, just show all grouped by primary lang
-    list = allRepos;
+function applyThemeMode(mode){
+  themeMode = mode;
+  const dark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme-mode', mode);
+  try{ localStorage.setItem('themeMode', mode); }catch(e){}
+  document.getElementById('themeIcon').innerHTML = THEME_ICONS[mode];
+  document.getElementById('themeText').textContent = I18N[lang][`theme.${mode}`];
+}
+
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const order = ['auto', 'light', 'dark'];
+  applyThemeMode(order[(order.indexOf(themeMode) + 1) % order.length]);
+});
+
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  if(themeMode === 'auto') applyThemeMode('auto');
+});
+
+/* =========================================================
+ *  Language Switch
+ * ========================================================= */
+function applyLang(){
+  const dict = I18N[lang];
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if(dict[k]) el.textContent = dict[k];
+  });
+  document.getElementById('langBtn').textContent = lang === 'zh' ? 'EN' : '中文';
+  document.getElementById('themeText').textContent = dict[`theme.${themeMode}`];
+  renderSpotlight();
+  renderLanguageBar();
+  renderArchiveHeader();
+  if(archiveOpen) renderArchiveTable();
+}
+
+document.getElementById('langBtn').addEventListener('click', () => {
+  lang = lang === 'zh' ? 'en' : 'zh';
+  try{ localStorage.setItem('lang', lang); }catch(e){}
+  applyLang();
+});
+
+/* =========================================================
+ *  01 · Tabbed Project Spotlight
+ * ========================================================= */
+function renderSpotlight(){
+  const tabsEl = document.getElementById('projectTabs');
+  const total = SPOTLIGHT_PROJECTS.length;
+  const proj = SPOTLIGHT_PROJECTS[activeProjIdx];
+
+  document.getElementById('pagerCounter').textContent =
+    `${String(activeProjIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+
+  tabsEl.innerHTML = SPOTLIGHT_PROJECTS.map((p, idx) => `
+    <button class="proj-tab ${idx === activeProjIdx ? 'active' : ''}" type="button" role="tab" aria-selected="${idx === activeProjIdx}" data-idx="${idx}">
+      <span class="t-num">${String(idx + 1).padStart(2, '0')}</span>
+      <span>${escapeHtml(p.tab[lang])}</span>
+    </button>
+  `).join('');
+
+  document.getElementById('spotlightVisual').innerHTML = `
+    ${proj.renderVisual(lang)}
+    <div class="stage-caption">
+      <span>${escapeHtml(proj.caption[lang])}</span>
+      <span>${String(activeProjIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}</span>
+    </div>
+  `;
+
+  const langColor = LANG_COLORS[proj.language] || '#64748B';
+  const dateStr = (proj.updated_at || '').slice(0, 10);
+  const featHtml = proj.features[lang].map(([t, d], i) => `
+    <div class="info-feat-row">
+      <span class="f-idx">${String(i + 1).padStart(2, '0')}</span>
+      <div><strong>${escapeHtml(t)}</strong> — ${escapeHtml(d)}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('spotlightInfo').innerHTML = `
+    <div class="info-meta">
+      <span><span class="info-dot" style="background:${langColor}"></span> ${escapeHtml(proj.language)}</span>
+      <span>·</span>
+      <span>${escapeHtml(proj.category[lang])}</span>
+      ${dateStr ? `<span>·</span><span>${I18N[lang]['p.updated']} ${dateStr}</span>` : ''}
+    </div>
+    <h3 class="info-title">${escapeHtml(proj.title[lang])}</h3>
+    <p class="info-desc">${escapeHtml(proj.desc[lang])}</p>
+    <div class="info-features">${featHtml}</div>
+    <div class="info-tags">${proj.tags.map(t => `<span class="outline-tag">${escapeHtml(t)}</span>`).join('')}</div>
+    <div class="info-actions">
+      ${proj.liveUrl ? `<a class="cta-pill primary" href="${escapeHtml(proj.liveUrl)}" target="_blank" rel="noopener">${I18N[lang]['p.liveBtn']}</a>` : ''}
+      <a class="cta-pill ${proj.liveUrl ? 'secondary' : 'primary'}" href="${escapeHtml(proj.repoUrl)}" target="_blank" rel="noopener">${I18N[lang]['p.repoBtn']}</a>
+    </div>
+  `;
+}
+
+document.getElementById('projectTabs').addEventListener('click', e => {
+  const btn = e.target.closest('.proj-tab');
+  if(!btn) return;
+  activeProjIdx = Number(btn.dataset.idx);
+  renderSpotlight();
+});
+document.getElementById('prevProj').addEventListener('click', () => {
+  activeProjIdx = (activeProjIdx - 1 + SPOTLIGHT_PROJECTS.length) % SPOTLIGHT_PROJECTS.length;
+  renderSpotlight();
+});
+document.getElementById('nextProj').addEventListener('click', () => {
+  activeProjIdx = (activeProjIdx + 1) % SPOTLIGHT_PROJECTS.length;
+  renderSpotlight();
+});
+
+/* Hero Specimen Cards -> jump straight to project spotlight */
+document.querySelectorAll('[data-jump-project]').forEach(el => {
+  el.addEventListener('click', () => {
+    activeProjIdx = Number(el.dataset.jumpProject) || 0;
+    renderSpotlight();
+    document.getElementById('projects').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+/* =========================================================
+ *  02 · Language Distribution Bar
+ * ========================================================= */
+function renderLanguageBar(){
+  const counts = {};
+  let total = 0;
+  allRepos.forEach(r => {
+    if(!r.language) return;
+    counts[r.language] = (counts[r.language] || 0) + 1;
+    total++;
+  });
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  document.getElementById('langBarTrack').innerHTML = sorted.map(([name, c]) => {
+    const pct = (c / Math.max(total, 1)) * 100;
+    return `<div class="lang-bar-seg" style="width:${pct.toFixed(1)}%;background:${LANG_COLORS[name] || '#64748B'}" title="${escapeHtml(name)} (${c})"></div>`;
+  }).join('');
+  document.getElementById('langLegend').innerHTML = sorted.map(([name, c]) => {
+    const pct = Math.round((c / Math.max(total, 1)) * 100);
+    return `<span class="lang-legend-item"><span class="info-dot" style="background:${LANG_COLORS[name] || '#64748B'}"></span>${escapeHtml(name)} ${pct}%</span>`;
+  }).join('');
+}
+
+/* =========================================================
+ *  03 · Native Interactive Heatmap
+ * ========================================================= */
+async function loadHeatmap(){
+  const grid = document.getElementById('hmGrid');
+  const monthsEl = document.getElementById('hmMonths');
+  const hoverText = document.getElementById('hmHoverText');
+  try{
+    const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`);
+    if(!res.ok) throw new Error('heatmap error');
+    const data = await res.json();
+    const list = Array.isArray(data.contributions) ? data.contributions : [];
+    if(!list.length) throw new Error('empty');
+
+    const total = (data.total && typeof data.total.lastYear === 'number')
+      ? data.total.lastYear
+      : list.reduce((s, d) => s + (d.count || 0), 0);
+    const activeDays = list.filter(d => d.count > 0).length;
+    const maxDay = list.reduce((m, d) => Math.max(m, d.count || 0), 0);
+
+    document.getElementById('heroCommits').textContent = total.toLocaleString();
+    document.getElementById('heroDays').textContent = activeDays;
+    document.getElementById('actTotal').textContent = total.toLocaleString();
+    document.getElementById('actDays').textContent = activeDays;
+    document.getElementById('actMax').textContent = maxDay;
+
+    const firstDate = new Date(list[0].date + 'T00:00:00');
+    const pad = firstDate.getDay();
+    const cells = [];
+    for(let i = 0; i < pad; i++) cells.push(null);
+    list.forEach(d => cells.push(d));
+
+    const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const weekCount = Math.ceil(cells.length / 7);
+    document.getElementById('hmInner').style.setProperty('--hm-weeks', weekCount);
+    const weekMonths = [];
+    for(let w = 0; w < weekCount; w++){
+      const firstValid = cells.slice(w * 7, w * 7 + 7).find(Boolean);
+      weekMonths.push(firstValid ? new Date(firstValid.date + 'T00:00:00').getMonth() : -1);
+    }
+    let lastMonth = -1, lastLabeled = -99;
+    const monthHtml = [];
+    for(let w = 0; w < weekCount; w++){
+      const m = weekMonths[w];
+      let lbl = '';
+      if(m !== -1 && m !== lastMonth){
+        const partialFirst = w === 0 && weekCount > 2 && (weekMonths[1] !== m || weekMonths[2] !== m);
+        if(!partialFirst && w - lastLabeled >= 3){
+          lbl = monthNames[m];
+          lastLabeled = w;
+        }
+        lastMonth = m;
+      }
+      monthHtml.push(`<span>${lbl}</span>`);
+    }
+    monthsEl.innerHTML = monthHtml.join('');
+
+    grid.innerHTML = cells.map(d => {
+      if(!d) return `<div class="hm-cell" style="opacity:0;pointer-events:none"></div>`;
+      const lv = Math.min(4, Math.max(0, d.level || 0));
+      return `<div class="hm-cell" data-lv="${lv}" data-date="${d.date}" data-count="${d.count}" title="${d.date}: ${d.count}"></div>`;
+    }).join('');
+
+    grid.addEventListener('pointerover', e => {
+      const cell = e.target.closest('.hm-cell[data-date]');
+      if(!cell) return;
+      hoverText.textContent = `${cell.dataset.date} · ${cell.dataset.count} ${I18N[lang]['h.unit']}`;
+    });
+    grid.addEventListener('pointerleave', () => {
+      hoverText.textContent = I18N[lang]['h.hoverHint'];
+    });
+  }catch(e){
+    document.getElementById('heatmapContainer').innerHTML =
+      `<img class="hm-fallback" src="https://ghchart.rshah.org/1D4ED8/${USERNAME}" alt="GitHub contribution heatmap" loading="lazy" />`;
   }
-  if(list.length===0){
-    grid.innerHTML = `<div class="card"><p>${I18N[lang]['load.empty']}</p></div>`;
-    return;
-  }
-  grid.innerHTML = list.map(r=>{
-    const c = LANG_COLORS[r.language] || '#8b8b8b';
-    const isFeatured = FEATURED_REPOS.includes(r.name);
-    return `<a class="card" href="${r.html_url}" target="_blank" rel="noopener">
-      <div class="card-top">
-        <div class="card-name">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-          ${r.name}
-        </div>
-        ${isFeatured?'<span class="badge">★ Featured</span>':''}
-      </div>
-      <p class="card-desc">${r.description || ''}</p>
-      <div class="card-meta">
-        ${r.language?`<span><span class="lang-dot" style="background:${c}"></span>${r.language}</span>`:''}
-        <span>★ ${r.stargazers_count||0}</span>
-        <span>⑂ ${r.forks_count||0}</span>
-        <span>Updated ${new Date(r.updated_at).toLocaleDateString()}</span>
-      </div>
+}
+
+/* =========================================================
+ *  04 · Collapsible Tabular Repo Archive
+ * ========================================================= */
+function renderArchiveHeader(){
+  const n = allRepos.length;
+  document.getElementById('archiveHeading').textContent = I18N[lang]['a.heading'].replace('{n}', n);
+  document.getElementById('archiveToggleLabel').textContent =
+    (archiveOpen ? I18N[lang]['a.collapse'] : I18N[lang]['a.expand']).replace('{n}', n);
+  document.getElementById('archiveToggle').setAttribute('aria-expanded', archiveOpen ? 'true' : 'false');
+  document.getElementById('archiveBody').classList.toggle('open', archiveOpen);
+}
+
+function renderArchiveTable(){
+  const langs = {};
+  allRepos.forEach(r => { if(r.language) langs[r.language] = (langs[r.language] || 0) + 1; });
+  const filterItems = [
+    { key: 'all', label: I18N[lang]['a.all'], count: allRepos.length },
+    ...Object.entries(langs).sort((a, b) => b[1] - a[1]).map(([k, count]) => ({ key: k, label: k, count }))
+  ];
+  document.getElementById('archiveFilters').innerHTML = filterItems.map(it => `
+    <button class="filter-pill ${archiveLangFilter === it.key ? 'active' : ''}" type="button" data-lang="${escapeHtml(it.key)}">
+      ${escapeHtml(it.label)}<span>${it.count}</span>
+    </button>
+  `).join('');
+
+  const filtered = archiveLangFilter === 'all'
+    ? allRepos
+    : allRepos.filter(r => r.language === archiveLangFilter);
+
+  document.getElementById('repoTable').innerHTML = filtered.map((r, i) => {
+    const desc = r.description || (REPO_DESC_MAP[r.name] ? REPO_DESC_MAP[r.name][lang] : '');
+    const color = LANG_COLORS[r.language] || '#64748B';
+    return `<a class="repo-row" href="${escapeHtml(r.html_url)}" target="_blank" rel="noopener">
+      <span class="repo-idx">${String(i + 1).padStart(2, '0')}</span>
+      <span class="repo-name">${escapeHtml(r.name)}</span>
+      <span class="repo-desc">${escapeHtml(desc)}</span>
+      <span class="repo-lang"><span class="info-dot" style="background:${color}"></span>${escapeHtml(r.language || '—')}</span>
+      <span class="repo-date">${(r.updated_at || '').slice(0, 10)}</span>
+      <span class="repo-go" aria-hidden="true">↗</span>
     </a>`;
   }).join('');
 }
 
-/* filter chips */
-document.querySelectorAll('.chip').forEach(chip=>{
-  chip.addEventListener('click',()=>{
-    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
-    chip.classList.add('active');
-    currentFilter = chip.dataset.filter;
-    renderProjects();
-  });
+document.getElementById('archiveToggle').addEventListener('click', () => {
+  archiveOpen = !archiveOpen;
+  renderArchiveHeader();
+  if(archiveOpen) renderArchiveTable();
+});
+document.getElementById('archiveFilters').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-pill');
+  if(!btn) return;
+  archiveLangFilter = btn.dataset.lang;
+  renderArchiveTable();
 });
 
-/* ---------- Tech stack ---------- */
-const TECHS = [
-  {name:'Vue', icon:'https://cdn.simpleicons.org/vuedotjs'},
-  {name:'JavaScript', icon:'https://cdn.simpleicons.org/javascript'},
-  {name:'TypeScript', icon:'https://cdn.simpleicons.org/typescript'},
-  {name:'Node.js', icon:'https://cdn.simpleicons.org/nodedotjs'},
-  {name:'Git', icon:'https://cdn.simpleicons.org/git'},
-  {name:'HTML5', icon:'https://cdn.simpleicons.org/html5'},
-  {name:'CSS3', icon:'https://cdn.simpleicons.org/css'},
-  {name:'Vite', icon:'https://cdn.simpleicons.org/vite'},
-  {name:'React', icon:'https://cdn.simpleicons.org/react'},
-  {name:'Docker', icon:'https://cdn.simpleicons.org/docker'},
-  {name:'Linux', icon:'https://cdn.simpleicons.org/linux'},
-  {name:'GitHub', icon:'https://cdn.simpleicons.org/github'},
-];
-document.getElementById('techGrid').innerHTML = TECHS.map(t=>
-  `<div class="tech"><img src="${t.icon}" alt="${t.name}" loading="lazy"/><span>${t.name}</span></div>`
-).join('');
+/* =========================================================
+ *  Live GitHub Sync & Floating Top Button
+ * ========================================================= */
+async function syncGitHub(){
+  try{
+    const [uRes, rRes] = await Promise.all([
+      fetch(`https://api.github.com/users/${USERNAME}`),
+      fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`)
+    ]);
+    if(uRes.ok){
+      const u = await uRes.json();
+      if(typeof u.public_repos === 'number'){
+        document.getElementById('heroRepos').textContent = u.public_repos;
+        document.getElementById('footRepos').textContent = u.public_repos;
+      }
+      if(u.created_at){
+        const y0 = new Date(u.created_at).getFullYear();
+        const y1 = new Date().getFullYear();
+        document.getElementById('heroSince').textContent = `${y0}–${y1}`;
+      }
+    }
+    if(rRes.ok){
+      const repos = await rRes.json();
+      if(Array.isArray(repos)){
+        const nonForks = repos.filter(r => !r.fork);
+        allRepos = nonForks.map(r => ({
+          name: r.name,
+          html_url: r.html_url,
+          description: r.description || '',
+          language: r.language || (SPOTLIGHT_PROJECTS.find(p => p.key === r.name) || {}).language || 'Other',
+          updated_at: r.updated_at,
+          stargazers_count: r.stargazers_count || 0
+        }));
+        nonForks.forEach(r => {
+          const sp = SPOTLIGHT_PROJECTS.find(p => p.key.toLowerCase() === r.name.toLowerCase());
+          if(sp){
+            sp.updated_at = r.updated_at;
+            sp.repoUrl = r.html_url;
+          }
+        });
+        renderSpotlight();
+        renderLanguageBar();
+        renderArchiveHeader();
+        if(archiveOpen) renderArchiveTable();
+      }
+    }
+  }catch(e){}
+}
 
-/* ---------- Reveal on scroll ---------- */
-const io = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
-},{threshold:0.08});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const toTopBtn = document.getElementById('toTopBtn');
+window.addEventListener('scroll', () => {
+  toTopBtn.classList.toggle('show', window.scrollY > 520);
+}, { passive: true });
+toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-/* ---------- Footer year ---------- */
 document.getElementById('year').textContent = new Date().getFullYear();
-
-
-/* ---------- Particle network background ---------- */
-(function(){
-  const canvas = document.getElementById('bgCanvas');
-  const ctx = canvas.getContext('2d');
-  let W, H, particles = [], bursts = [], mouse = {x:null, y:null};
-  const LINK_DIST = 130, MOUSE_DIST = 160;
-
-  function resize(){
-    W = canvas.width = innerWidth * devicePixelRatio;
-    H = canvas.height = innerHeight * devicePixelRatio;
-    canvas.style.width = innerWidth+'px';
-    canvas.style.height = innerHeight+'px';
-    init();
-  }
-  function init(){
-    const count = Math.min(Math.floor(innerWidth*innerHeight/14000), 120);
-    particles = [];
-    for(let i=0;i<count;i++){
-      particles.push({
-        x: Math.random()*W, y: Math.random()*H,
-        vx: (Math.random()-.5)*0.4*devicePixelRatio,
-        vy: (Math.random()-.5)*0.4*devicePixelRatio,
-        r: (Math.random()*1.5+1)*devicePixelRatio
-      });
-    }
-  }
-  function colors(){
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    return dark
-      ? {dot:'rgba(10,132,255,0.7)', line:'rgba(10,132,255,0.18)', mouseLine:'rgba(10,132,255,0.35)'}
-      : {dot:'rgba(0,113,227,0.45)', line:'rgba(0,113,227,0.12)', mouseLine:'rgba(0,113,227,0.28)'};
-  }
-  function step(){
-    ctx.clearRect(0,0,W,H);
-    const c = colors();
-    // update + draw dots
-    for(const p of particles){
-      p.x += p.vx; p.y += p.vy;
-      if(p.x<0||p.x>W) p.vx*=-1;
-      if(p.y<0||p.y>H) p.vy*=-1;
-      // mouse repulsion
-      if(mouse.x!==null){
-        const dx = p.x-mouse.x, dy = p.y-mouse.y;
-        const d = Math.hypot(dx,dy);
-        if(d<MOUSE_DIST*devicePixelRatio && d>0){
-          const f = (MOUSE_DIST*devicePixelRatio-d)/(MOUSE_DIST*devicePixelRatio)*0.03;
-          p.x += dx/d*f*10; p.y += dy/d*f*10;
-        }
-      }
-      ctx.beginPath();
-      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle = c.dot;
-      ctx.fill();
-    }
-      // link particles
-    for(let i=0;i<particles.length;i++){
-      for(let j=i+1;j<particles.length;j++){
-        const a=particles[i], b=particles[j];
-        const dx=a.x-b.x, dy=a.y-b.y;
-        const d=Math.hypot(dx,dy);
-        if(d<LINK_DIST*devicePixelRatio){
-          ctx.beginPath();
-          ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-          ctx.strokeStyle=c.line;
-          ctx.lineWidth=devicePixelRatio*0.6;
-          ctx.stroke();
-        }
-      }
-      // link to mouse
-      if(mouse.x!==null){
-        const a=particles[i];
-        const dx=a.x-mouse.x, dy=a.y-mouse.y;
-        const d=Math.hypot(dx,dy);
-        if(d<MOUSE_DIST*devicePixelRatio){
-          ctx.beginPath();
-          ctx.moveTo(a.x,a.y);ctx.lineTo(mouse.x,mouse.y);
-          ctx.strokeStyle=c.mouseLine;
-          ctx.lineWidth=devicePixelRatio*0.8;
-          ctx.stroke();
-        }
-      }
-    }
-    // draw click bursts
-    for(let i=bursts.length-1;i>=0;i--){
-      const b = bursts[i];
-      b.x += b.vx; b.y += b.vy;
-      b.vx *= 0.96; b.vy *= 0.96;
-      b.life -= 0.018;
-      if(b.life<=0){ bursts.splice(i,1); continue; }
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, b.r*b.life, 0, Math.PI*2);
-      ctx.fillStyle = b.color.replace('__A__', (b.life*0.9));
-      ctx.fill();
-    }
-    requestAnimationFrame(step);
-  }
-  function spawnBurst(x, y){
-    const dark = document.documentElement.getAttribute('data-theme')==='dark';
-    const color = dark ? 'rgba(10,132,255,__A__)' : 'rgba(0,113,227,__A__)';
-    const n = 18;
-    for(let i=0;i<n;i++){
-      const angle = (Math.PI*2/n)*i + Math.random()*0.3;
-      const speed = (Math.random()*3+2)*devicePixelRatio;
-      bursts.push({
-        x, y,
-        vx: Math.cos(angle)*speed,
-        vy: Math.sin(angle)*speed,
-        r: (Math.random()*2+1.5)*devicePixelRatio,
-        life: 1,
-        color
-      });
-    }
-  }
-  window.addEventListener('resize', resize);
-  window.addEventListener('mousemove', e=>{
-    mouse.x = e.clientX*devicePixelRatio;
-    mouse.y = e.clientY*devicePixelRatio;
-  });
-  window.addEventListener('mouseout', ()=>{mouse.x=mouse.y=null});
-  window.addEventListener('click', e=>{
-    spawnBurst(e.clientX*devicePixelRatio, e.clientY*devicePixelRatio);
-  });
-
-  // custom cursor follow
-  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-    const dot = document.getElementById('cursorDot');
-    const ring = document.getElementById('cursorRing');
-    let rx=innerWidth/2, ry=innerHeight/2, mx=rx, my=ry;
-    document.addEventListener('mousemove', e=>{
-      mx = e.clientX; my = e.clientY;
-      dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
-    });
-    (function loop(){
-      rx += (mx-rx)*0.15;
-      ry += (my-ry)*0.15;
-      ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
-      requestAnimationFrame(loop);
-    })();
-    document.querySelectorAll('a,button,.card,.chip,.icon-btn').forEach(el=>{
-      el.addEventListener('mouseenter',()=>ring.classList.add('hover'));
-      el.addEventListener('mouseleave',()=>ring.classList.remove('hover'));
-    });
-  }
-
-  resize();
-  step();
-})();
-
-/* ---------- Init ---------- */
+applyThemeMode(themeMode);
 applyLang();
-restartTyped();
-loadProfile();
-loadRepos();
+syncGitHub();
+loadHeatmap();
 </script>
 </body>
 </html>
